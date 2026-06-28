@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Canarias con Venezuela</title>
+
+<style>
+
+/* ===== MENU ===== */
+.menu{
+  background:#d40000;
+  padding:15px;
+  text-align:center;
+  border-radius:10px;
+  margin-top:40px;
+}
+
+.menu button{
+  background:none;
+  border:none;
+  color:white;
+  margin:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ===== PÁGINAS ===== */
+.page{
+  display:none;
+  padding:15px;
+}
+
+.show{
+  display:block;
+}
+
+/* ===== ESPECIAL ===== */
+#especialFlotante{
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  width:320px;
+  background:white;
+  border:3px solid #d40000;
+  border-radius:12px;
+  overflow:hidden;
+  z-index:999;
+  box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+.tituloEspecial{
+  background:#d40000;
+  color:white;
+  padding:10px;
+  font-weight:bold;
+}
+
+#abrirEspecial{
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  width:40px;
+  height:40px;
+  background:#d40000;
+  color:white;
+  font-size:20px;
+  text-align:center;
+  line-height:40px;
+  border-radius:8px;
+  cursor:pointer;
+  display:none;
+  z-index:9999;
+}
+
+/* ===== DIRECTO ===== */
+#directoCaracas{
+  position:fixed;
+  left:15px;
+  bottom:15px;
+  width:320px;
+  background:white;
+  border:3px solid #003366;
+  border-radius:12px;
+  overflow:hidden;
+  z-index:999;
+  box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+.tituloDirecto{
+  background:#003366;
+  color:white;
+  padding:10px;
+  font-weight:bold;
+}
+
+#abrirDirecto{
+  position:fixed;
+  left:15px;
+  bottom:15px;
+  width:40px;
+  height:40px;
+  background:#003366;
+  color:white;
+  font-size:20px;
+  text-align:center;
+  line-height:40px;
+  border-radius:8px;
+  cursor:pointer;
+  display:none;
+  z-index:9999;
+}
+
+.noticia{
+  background:white;
+  border-left:5px solid #003366;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.noticia h3{
+  margin:0;
+  color:#003366;
+  font-size:16px;
+}
+
+.noticia p{
+  margin:5px 0 0 0;
+}
+
+
+.estado-directo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.en-directo {
+  background: #f71905;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  animation: parpadeo 2s infinite;
+}
+
+.actualizacion {
+  font-size: 14px;
+  color: #666;
+}
+
+@keyframes parpadeo {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ===== EMERGENCIAS ===== */
+#emergencias{
+  position:fixed;
+  top:20px;
+  right:20px;
+  width:280px;
+  background:white;
+  border:3px solid #FFD700;
+  border-radius:12px;
+  box-shadow:0 0 15px rgba(0,0,0,.3);
+  overflow:hidden;
+  z-index:9999;
+}
+
+#tituloEmergencias{
+  background:#FFD700;
+  color:#000;
+  font-weight:bold;
+  text-align:center;
+  padding:10px;
+}
+
+#textoEmergencia{
+  padding:15px;
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.page {
+  display: none;
+}
+
+.page.show {
+  display: block;
+}
+
+/* ===== NOTICIAS OCULTAS ===== */
+.cabecera-noticia {
+  background:#003366;
+  color:white;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+ 
+.badge-especial {
+  background:#d40000;
+  padding:4px 10px;
+  border-radius:4px;
+  font-size:13px;
+  font-weight:bold;
+}
+ 
+.resumen-noticia {
+  background:#f5f5f5;
+  border-left:5px solid #003366;
+  padding:15px;
+  border-radius:8px;
+  margin-bottom:15px;
+  font-size:16px;
+  line-height:1.7;
+}
+ 
+.btn-leer-mas {
+  background:#d40000;
+  color:white;
+  border:none;
+  padding:12px 25px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+  display:block;
+  margin:0 auto 15px auto;
+}
+ 
+.btn-volver {
+  background:#003366;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:15px;
+  margin-top:20px;
+}
+ 
+.cuerpo-noticia {
+  line-height:1.7;
+  font-size:16px;
+  color:#222;
+}
+ 
+.enlace-noticia {
+  color:#d40000;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== CABECERA ===== -->
+<div style="background:#003366;color:white;text-align:center;padding:20px;border-radius:10px;">
+
+  <h1>🇮🇨 🇪🇸 🇻🇪</h1>
+  <h2>CANARIAS CON VENEZUELA</h2>
+  <p>El pueblo canario y toda España muestran su solidaridad con Venezuela.</p>
+</div>
+
+<!-- ===== MENÚ ===== -->
+<div class="menu">
+  <button onclick="showPage('resumen')">🏠 RESUMEN</button>
+  <button onclick="showPage('directo')">🔴 EN DIRECTO</button>
+  <button onclick="showPage('ultimahora')">⚡ ÚLTIMA HORA</button>
+  <button onclick="showPage('afectadas')">📍 AFECTADAS</button>
+  <button onclick="showPage('noticias')">📰 NOTICIAS</button>
+  <button onclick="showPage('ayuda')">❤️ AYUDA</button>
+  <button onclick="showPage('mapa')">🗺️ MAPA</button>
+  <button onclick="showPage('galeria')">📸 GALERÍA</button>
+</div>
+
+<!-- ===== EMERGENCIAS ===== -->
+<div id="emergencias">
+  <div id="tituloEmergencias">TÉFONOS AYUDA PARA FAMILIAS VENEZOLANAS (En Canarias)</div>
+  <div id="textoEmergencia"></div>
+</div>
+
+<!-- ===== ESPECIAL ===== -->
+<div id="especialFlotante">
+  <div class="tituloEspecial">
+    🔴 AVANCE INFORMATIVO
+    <span onclick="cerrarEspecial()" style="float:right;cursor:pointer;">✖</span>
+  </div>
+
+  <img
+    src="https://pbs.twimg.com/media/HL0rrdGWYAAIZk-?format=jpg&name=large"
+    alt="Directo finalizado"
+    style="width:100%; height:auto; display:block; border-radius:8px;">
+</div>
+
+
+<!-- ===== DIRECTO ===== -->
+<div id="directoCaracas">
+  <div class="tituloDirecto">
+    📹 DIRECTO CARACAS
+    <span onclick="cerrarDirecto()" style="float:right;cursor:pointer;">✖</span>
+  </div>
+
+  <div style="padding:10px;">
+    <p><strong>Canarias con Venezuela</strong></p>
+    <iframe width="100%" height="170"
+      src="https://www.youtube.com/embed/8a_DWESearmH54Co"
+      frameborder="0" allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<!-- ===== BOTONES FLOTANTES ===== -->
+<div id="abrirEspecial" onclick="abrirEspecial()">▲</div>
+<div id="abrirDirecto" onclick="abrirDirecto()">▲</div>
+
+<!-- ===== PÁGINAS ===== -->
+
+<div id="resumen" class="page show">
+  <h1>📰 Resumen de la situación en Venezuela</h1>
+
+<p>En conjunto, las noticias reflejan un escenario de <strong>emergencia humanitaria muy grave en Venezuela tras un doble terremoto</strong> que ha generado un impacto internacional de gran magnitud.</p>
+
+<p>El balance general habla de <strong>cientos de muertos (superando los 900 en los últimos reportes)</strong>, miles de heridos y un número muy elevado de desaparecidos, con informaciones no confirmadas que apuntan incluso a cifras mucho mayores en seguimiento de personas afectadas. Las zonas más golpeadas incluyen especialmente áreas como La Guaira, donde se concentran los mayores daños estructurales y las labores de rescate.</p>
+
+<p>La respuesta internacional ha sido inmediata. Equipos de rescate de múltiples países ya trabajan sobre el terreno, incluyendo la UME española desplegada en zonas críticas. También se han movilizado recursos de Estados Unidos y otros organismos internacionales para apoyo logístico y humanitario.</p>
+
+<p>En el ámbito político y social, numerosos países han mostrado su solidaridad y han enviado ayuda. En España, especialmente en Canarias, se han activado medidas como atención sanitaria para ciudadanos y descendientes en Venezuela, declaraciones de luto y ayudas económicas para la respuesta humanitaria.</p>
+
+<p>Las ONG están centradas en cubrir necesidades urgentes como alojamiento seguro, agua potable, saneamiento, atención médica, protección infantil y apoyo psicológico. La coordinación internacional intenta canalizar correctamente la ayuda para evitar el colapso logístico.</p>
+
+<p>También se vive una situación de caos en comunicaciones y seguridad, donde las redes sociales se han convertido en una herramienta clave para localizar desaparecidos. Además, se han producido evacuaciones preventivas en países cercanos por actividad sísmica secundaria, y en algunas zonas afectadas se han registrado episodios de saqueos en medio del desorden.</p>
+
+<p>En resumen: se trata de una crisis sísmica de gran escala con consecuencias humanitarias, sociales y políticas muy profundas, donde la prioridad inmediata es el rescate de supervivientes y la atención básica a la población afectada.</p>
+</div>
+
+<div id="directo" class="page">
+  <h2>🔴 En Directo</h2>
+  
+<iframe width="100%" height="400"
+    src="https://www.youtube.com/embed/MRUTCoeOWVk"
+    frameborder="0" allowfullscreen>
+  </iframe>
+</div>
+</div>
+
+<div id="ultimahora" class="page">
+  <div class="noticia">
+  <h3>Última hora Venezuela | Ascienden a 920 muertos y 3.360 los heridos, entre ellos, la delegada del Gobierno canario en Venezuela</h3>
+
+  <p>Las labores de rescate en las zonas más afectadas de Venezuela continúan de forma ininterrumpida, con equipos internacionales trabajando contrarreloj en busca de supervivientes entre los escombros.</p>
+
+  <p>Las autoridades han informado de que el número de víctimas sigue siendo provisional y podría aumentar en las próximas horas a medida que se accede a edificios colapsados y zonas aún incomunicadas.</p>
+
+  <p>Mientras tanto, la ayuda humanitaria sigue llegando desde distintos países, con nuevos equipos de emergencia y material médico desplazándose hacia las áreas críticas del país.</p>
+
+  <p>La prioridad absoluta sigue siendo la localización de personas desaparecidas dentro de las primeras horas críticas tras el desastre, en un contexto de gran dificultad logística y comunicaciones limitadas.</p>
+</div>
+</div>
+
+<div id="afectadas" class="page">
+  <h2>📍 Zonas afectadas</h2>
+  <ul>
+    <li>Caracas</li>
+    <li>Miranda</li>
+    <li>Sucre</li>
+    <li>Anzoátegui</li>
+  </ul>
+</div>
+
+<div id="noticias" class="page">
+<div id="noticiasTerremoto">
+
+<style>
+  .titulo-principal {
+    font-size: 18px;
+    font-weight: 500; /* menos “negrita extrema” */
+    line-height: 1.4;
+    border: 1px solid #e0e0e0; /* más suave que #ccc */
+    padding: 6px 8px; /* más compacto */
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+</style>
+
+<h2>EN DIRECTO | Confirman el fallecimiento de Olga Morales, canaria residente en Venezuela</h2>
+
+<div class="titulo-principal">
+  Los últimos datos oficiales cuantifican en 1.430 los muertos en los terremotos de Venezuela. RTVC sigue con su despliegue especial contando la última hora
+</div>
+
+<style>
+    .img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 20px 0;
+    }
+  </style>
+
+<img class="img"
+     src="https://cdn.rtvc.es/archivos/2026/06/terremoto-venezuela-reuters-26-junio-2026-1.webp"
+     alt="Terremoto Venezuela">
+
+<div class="estado-directo">
+  <span class="en-directo">EN DIRECTO</span>
+  <span class="actualizacion">Última actualización el 28-06 14:00</span>
+</div>
+
+<div class="noticia">
+
+  <h3>14:00 - Venezuela | Exteriores eleva a 152 los españoles desaparecidos en los terremotos de Venezuela</h3>
+
+  <p>El ministro de Asuntos Exteriores, Unión Europea y Cooperación, José Manuel Albares, informó este domingo de que el número de españoles desaparecidos tras los terremotos registrados el pasado miércoles en Venezuela asciende a 152.</p>
+
+  <p>Albares precisó que el balance de víctimas españolas se mantiene en nueve fallecidos y 14 personas localizadas bajo los escombros, que continúan pendientes de ser rescatadas.</p>
+
+  <p>En declaraciones a RNE, el ministro señaló además que el segundo avión español con rescatistas procedentes de seis comunidades autónomas ya ha llegado a Venezuela para reforzar las labores de búsqueda y salvamento.</p>
+
+  <p>Según el último balance de las autoridades venezolanas, los terremotos han dejado 1.430 personas fallecidas, 3.238 heridas y al menos 3.142 familias damnificadas.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>13:45 - Venezuela | Venezuela recibe ayuda de 24 países en respuesta al doble terremoto</h3>
+
+  <p>La presidenta encargada de Venezuela, Delcy Rodríguez, informó que el país ha recibido hasta el momento ayuda directa de 24 países en respuesta a los catastróficos terremotos que sacudieron el centro de la costa venezolana.</p>
+
+  <p>«Hemos recibido apoyo de 24 países de la comunidad internacional, que han enviado 521 toneladas de insumos, 86 equipos caninos y más de 2.741 integrantes de personal de búsqueda, rescate y apoyo, quienes ya se encuentran integrados con nuestros equipos», explicó Rodríguez a través de las redes sociales.</p>
+
+  <p>La dirigente destacó que efectivos de Protección Civil, bomberos, rescatistas nacionales e internacionales, cuerpos de seguridad y personal médico permanecen desplegados en todo el estado de La Guaira, trabajando de forma coordinada para continuar las labores de salvamento.</p>
+
+  <p>Este operativo permitió durante la pasada noche el rescate con vida de un niño de 11 años que permanecía atrapado bajo los escombros en la localidad de Caraballeda.</p>
+
+  <p>«En estas horas cada vida es esperanza para Venezuela», subrayó Rodríguez.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>13:15 - Venezuela | Gustavo Dudamel aplaza sus conciertos en España por el terremoto en Venezuela</h3>
+
+  <p>El reconocido director de orquesta venezolano Gustavo Dudamel ha aplazado los cinco conciertos que tenía previsto ofrecer en España junto a la Sinfónica Nacional Juvenil de Venezuela debido a los devastadores terremotos que han afectado a su país.</p>
+
+  <p>«Con profunda decepción, nos vemos obligados a posponer una vez más nuestra gira por España. En este momento, nuestra responsabilidad es con el pueblo venezolano tras los terremotos ocurridos a principios de esta semana», señaló el músico en un comunicado.</p>
+
+  <p>La gira incluía actuaciones el 6 de julio en el Auditorio de Zaragoza, el 7 de julio en el Auditori de Barcelona dentro del ciclo BCN Clàssics, el 8 de julio en el Auditorio Nacional de Madrid, el 10 de julio en el Auditorio de la Diputación de Alicante y el 11 de julio en el Palau de la Música de Valencia.</p>
+
+  <p>Dudamel anunció además que se ha asociado con el Programa de las Naciones Unidas para el Desarrollo (PNUD) para impulsar una campaña de ayuda destinada a los damnificados e invitó a la ciudadanía a colaborar con la iniciativa.</p>
+
+  <p>«Esperamos volver a programar la gira por España tan pronto como las circunstancias lo permitan, pero por ahora agradecemos la comprensión y la solidaridad de todos durante este difícil momento», concluyó.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>13:00 - Venezuela | El Papa expresa su «cercanía» con las víctimas de los seísmos de Venezuela</h3>
+
+  <p>El papa León XIV expresó este domingo su «cercanía» con las personas afectadas por los terremotos que sacudieron Venezuela y manifestó su «gratitud y aliento a cuantos trabajan con generosidad en las labores de búsqueda y de asistencia».</p>
+
+  <p>Durante el rezo del Ángelus, el pontífice dirigió unas palabras en castellano a «las hermanas y hermanos venezolanos afectados por los recientes terremotos que provocaron numerosas víctimas y heridos, así como ingentes daños materiales», y aseguró que ruega «al Señor por el eterno descanso de los fallecidos».</p>
+
+  <p>León XIV renovó además su «cercanía espiritual» a los familiares de las víctimas, a los heridos y a todas las personas afectadas por esta tragedia, provocada por los seísmos de magnitud 7,2 y 7,5 registrados el pasado miércoles.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>12:45 - Venezuela | Sánchez traslada el pésame a los familiares de los españoles fallecidos por los terremotos en Venezuela</h3>
+
+  <p>El presidente del Gobierno, Pedro Sánchez, lamentó este domingo el fallecimiento de nueve ciudadanos españoles a consecuencia de los terremotos registrados en Venezuela y trasladó su pésame a los familiares y amigos de las víctimas a través de un mensaje publicado en la red social X.</p>
+
+  <p>«Con enorme tristeza recibimos la confirmación de que ya son nueve los españoles fallecidos a causa de los devastadores terremotos en Venezuela. Quiero trasladar, en nombre del Gobierno de España, nuestro más sentido pésame y todo nuestro cariño a sus familias y seres queridos. También a quienes aún están intentando localizar a sus familiares desaparecidos», escribió Sánchez.</p>
+
+  <p>El jefe del Ejecutivo aseguró además que España continuará colaborando con las autoridades venezolanas y prestando toda la asistencia consular necesaria a los afectados y a sus familias «en estos momentos tan difíciles».</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>12:30 - Venezuela | Aterriza en Torrejón el primer avión con 76 españoles repatriados desde Venezuela</h3>
+
+  <p>El ministro de Asuntos Exteriores, Unión Europea y Cooperación, José Manuel Albares, informó este domingo de que el primer avión con ciudadanos repatriados desde Venezuela ha aterrizado en la base aérea de Torrejón de Ardoz (Madrid).</p>
+
+  <p>Según detalló el ministro, el vuelo transportó a un total de 96 personas, de las cuales 76 son ciudadanos españoles.</p>
+
+  <p>Además, en la aeronave viajaban otras 20 personas de distintas nacionalidades, entre ellas ciudadanos de Francia, Italia, Portugal, Bélgica, Eslovaquia, Venezuela y Argentina.</p>
+
+  <p>Exteriores confirmó también que 131 españoles continúan desaparecidos, dos menos que en el balance anterior, mientras que otras 14 personas permanecen localizadas bajo los escombros, donde siguen concentrados los esfuerzos de los equipos de rescate.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>11:58 - Venezuela | El papa León XIV muestra su apoyo a los venezolanos</h3>
+
+  <p>El papa León XIV expresó este domingo su «gratitud y aliento» a todas las personas que participan en las labores de búsqueda y asistencia en Venezuela tras los devastadores terremotos, y trasladó su cercanía a los damnificados.</p>
+
+  <p>«Deseo expresar mi cercanía a las hermanas y hermanos venezolanos afectados por los recientes terremotos que provocaron numerosas víctimas y heridos, así como ingentes daños materiales», afirmó en español desde la ventana del Palacio Apostólico tras el rezo del Ángelus.</p>
+
+  <p>Ante los fieles congregados en la plaza de San Pedro, el pontífice rogó por el «eterno descanso de los fallecidos» y renovó su «cercanía espiritual» a los familiares de las víctimas y a todas las personas afectadas por esta tragedia.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>11:39 - Venezuela | Confirman el fallecimiento de Olga Morales, canaria residente en Venezuela</h3>
+
+  <p>Este domingo se confirmó el fallecimiento de Olga Morales, canaria residente en La Guaira, una de las zonas más afectadas por los terremotos registrados en Venezuela.</p>
+
+  <p>La noticia fue comunicada por su hermana a los Servicios Informativos de Televisión Canaria.</p>
+
+  <p>Según el último balance del Ministerio de Asuntos Exteriores de España, el número de españoles fallecidos en los seísmos asciende a nueve, mientras que otras 131 personas continúan desaparecidas.</p>
+
+<!-- ENLACE A NOTICIA COMPLETA -->
+    <p><a href="#noticia-olga" onclick="showPage('noticia-olga')" class="enlace-noticia">📖 Leer noticia completa →</a></p>
+  </div>
+
+<div class="noticia">
+
+  <h3>10:35 - Venezuela | Luis Díaz y Richard Ríos envían un mensaje de solidaridad a Venezuela</h3>
+
+  <p>Los futbolistas colombianos Luis Díaz y Richard Ríos expresaron este sábado su solidaridad con Venezuela tras los devastadores terremotos registrados el pasado miércoles, que han dejado 1.430 personas fallecidas.</p>
+
+  <p>«Muchísima fuerza para ellos. Espero que salgan de todo esto, que no va a ser nada fácil», declaró el atacante del Bayern Múnich en la zona mixta tras el empate de Colombia frente a Portugal en el Mundial de la FIFA 2026.</p>
+
+  <p>Por su parte, el centrocampista Richard Ríos también trasladó sus condolencias y pidió unidad ante la tragedia. «Hay que unirse porque no es algo fácil por lo que está pasando; es algo que se nos sale de las manos», afirmó.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>09:45 - Venezuela | Regresan a España 96 personas repatriadas, 76 de ellas españolas</h3>
+
+  <p>El avión A330 del Ejército del Aire que viajó a Venezuela para apoyar la emergencia provocada por los terremotos, que han dejado más de 1.400 fallecidos, ha regresado este domingo a España con 96 personas repatriadas de ocho nacionalidades diferentes, de las cuales 76 son españolas.</p>
+
+  <p>La aeronave, que había trasladado a Venezuela a 59 efectivos de la Unidad Militar de Emergencias (UME), dos ingenieros del Ejército de Tierra, ocho unidades caninas y otros 40 integrantes del Equipo de Emergencia y Respuesta Inmediata de la Comunidad de Madrid, aterrizó en la Base Aérea de Torrejón, según informó el Ministerio de Defensa.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>09:17 - Venezuela | Aumenta a nueve el número de españoles fallecidos</h3>
+
+  <p>El número de españoles fallecidos a causa de los terremotos registrados el pasado miércoles en Venezuela ha ascendido a nueve, mientras que otras 131 personas continúan desaparecidas, según informó el Ministerio de Asuntos Exteriores.</p>
+
+  <p>De acuerdo con el último balance facilitado por el Gobierno venezolano, la catástrofe ha dejado 1.430 fallecidos, 3.238 heridos y, al menos, 3.142 familias damnificadas.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>09:13 - Venezuela | Kaja Kallas traslada «la plena solidaridad de la UE» a Venezuela</h3>
+
+  <p>La alta representante de la Unión Europea para Asuntos Exteriores, Kaja Kallas, informó este domingo de que mantuvo una conversación telefónica con la presidenta encargada de Venezuela, Delcy Rodríguez, para trasladarle «la plena solidaridad de la UE» tras los devastadores terremotos que han afectado al país.</p>
+
+  <p>«He mantenido una conversación telefónica con Delcy Rodríguez tras los devastadores terremotos ocurridos en Venezuela. He transmitido la plena solidaridad de la UE con el pueblo venezolano y nuestras más sinceras condolencias a las familias de quienes han perdido a sus seres queridos», escribió Kallas a través de sus redes sociales.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>08:50 - Venezuela | Galería de imágenes y vídeos del terremoto en Venezuela</h3>
+
+  <p>Recopilación de las imágenes y vídeos que muestran las consecuencias del devastador terremoto registrado en Venezuela. La actualidad del desastre, contada a través de fotografías y material audiovisual de las zonas más afectadas.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>08:36 - Venezuela | Más de 1.600 rescatistas de una decena de países llegan para apoyar las labores de emergencia</h3>
+
+  <p>Venezuela ha recibido a más de 1.600 rescatistas internacionales para atender a las víctimas de los terremotos, según informó este sábado el viceministro para Europa y América del Norte, Oliver Blanco.</p>
+
+  <p>En un mensaje publicado en la red social X, el funcionario indicó que en las últimas horas han llegado al país 17 vuelos con personal especializado y que, durante las próximas 24 horas, se espera la llegada de otros 25 vuelos adicionales.</p>
+
+  <p>Rescatistas procedentes de El Salvador, México, República Dominicana, Suiza, Ecuador, España, Chile, Colombia, Países Bajos, Italia y Estados Unidos ya se encuentran colaborando en las labores de búsqueda y rescate.</p>
+
+  <p>La presidenta encargada, Delcy Rodríguez, señaló además que está prevista la incorporación de equipos de emergencia de otros diez países, aunque por el momento no ofreció más detalles.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>08:24 - Venezuela | El balance de fallecidos asciende hasta las 1.430 personas</h3>
+
+  <p>Un total de 1.430 personas han muerto y 3.238 han resultado heridas como consecuencia del doble terremoto que sacudió la costa venezolana, según el último balance oficial publicado por el presidente de la Asamblea Nacional, Jorge Rodríguez.</p>
+
+  <p>Jorge Rodríguez ha recordado el alto grado de destrucción causado por los terremotos y ha señalado que, desde el primer seísmo, se han contabilizado 430 réplicas.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>08:15 - Venezuela | El Metro de Caracas, Valencia, Maracaibo y el Ferro Valles del Tuy reanudan su actividad</h3>
+
+</div>
+
+<div class="noticia">
+
+  <h3>08:10 - Venezuela | Desde el pasado miércoles se han distribuido 7,2 toneladas de alimentos, entregado 16.145 bolsas de comida y repartido 220.434 comidas calientes</h3>
+
+  <p>Según el Gobierno venezolano, se ha atendido a 73.736 familias mediante el despliegue e intensificación del suministro alimentario.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>08:05 - Venezuela | La zona de mayor gravedad del desastre es el estado de La Guaira</h3>
+
+  <p>La zona de La Guaira sigue militarizada. El Gobierno venezolano ha hecho un llamamiento a la ciudadanía para que no realice desplazamientos hacia el litoral central y evitar así obstrucciones en los accesos.</p>
+
+  <p>En total, siete estados han informado de daños severos, aunque La Guaira ha sido la zona más afectada.</p>
+
+<img class="img"
+     src="https://cdn.rtvc.es/archivos/2026/06/zona-la-guaira-edificios-colapsados-terremoto-venezuela-reuters-27-junio-2026.webp"
+     alt="Terremoto Venezuela">
+
+</div>
+
+<div class="noticia">
+
+  <h3>08:00 - Venezuela | Desde el primer terremoto se han contabilizado 430 réplicas</h3>
+
+</div>
+
+<div class="noticia">
+
+  <h3>07:50 - Venezuela | Quinto día de labores de rescate</h3>
+
+  <p>La última cifra oficial de personas fallecidas asciende a 1.430. Equipos de rescate procedentes de 25 países continúan trabajando contrarreloj en Venezuela para localizar a más supervivientes entre los escombros.</p>
+
+  <p>RTVC mantiene un despliegue especial para informar de la evolución de la situación en Venezuela tras el doble terremoto registrado el pasado 24 de junio.</p>
+
+  <p>En este minuto a minuto encontrarás todos los datos oficiales sobre fallecidos, heridos, desaparecidos y la última hora de las labores de rescate.</p>
+
+<img class="img"
+     src="https://cdn.rtvc.es/archivos/2026/06/personas-aguardan-equipos-rescate-terremoto-venezuela-27-junio-2026.webp" 
+     alt="Terremoto Venezuela">
+
+</div>
+
+<hr style="border:0;height:6px;background:#d40000;margin:30px 0;border-radius:10px;">
+
+<div class="noticia">
+
+  <h3>20:45 - Venezuela | España envía a Venezuela más equipos de rescate y de evaluación de daños</h3>
+
+  <p>El ministro de Asuntos Exteriores, Unión Europea y Cooperación, José Manuel Albares, confirmó este sábado a través de la red social X que un nuevo contingente español ya vuela hacia Venezuela para reforzar las labores de salvamento tras los terremotos.</p>
+
+  <p>«Ya vuela hacia Venezuela un nuevo contingente de 63 efectivos y 9 perros de rescate de seis comunidades autónomas para colaborar en las labores de salvamento», anunció Albares.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>20:30 - Venezuela | El PNUD estima en unos 6.700 millones de dólares los daños en Venezuela por los terremotos</h3>
+
+  <p>Los daños ocasionados en viviendas y activos económicos, como vehículos, edificios y comercios, por los dos terremotos registrados esta semana en Venezuela ascienden de forma preliminar a unos 6.700 millones de dólares, según una evaluación satelital basada en el Análisis Digital Rápido (RAPIDA) del Programa de las Naciones Unidas para el Desarrollo (PNUD).</p>
+
+  <p>De acuerdo con el organismo, la evaluación se elaboró a partir de modelos sísmicos, imágenes satelitales y datos poblacionales recopilados en las horas posteriores a los terremotos de magnitud 7,2 y 7,5 ocurridos el 24 de junio cerca de la costa norte de Venezuela.</p>
+
+  <p>El PNUD señala que los seísmos afectaron importantes zonas pobladas y de gran actividad económica, entre ellas Caracas y los estados de La Guaira, Carabobo, Miranda, Yaracuy y Aragua.</p>
+
+  <p>Asimismo, los datos preliminares apuntan a posibles interrupciones del suministro eléctrico en diversas zonas de Carabobo, La Guaira, Caracas y Aragua.</p>
+
+  <p>«La rapidez y precisión de las evaluaciones iniciales son esenciales para una respuesta efectiva», afirmó el representante residente del PNUD en Venezuela, Luis Francisco Thais.</p>
+
+  <p>El responsable añadió que herramientas como RAPIDA permiten tomar decisiones basadas en evidencia para apoyar a las comunidades afectadas y subrayó que «cada crisis representa una oportunidad para replantear las estrategias de desarrollo colocando la resiliencia en el centro», con el fin de impulsar una recuperación más sostenible.</p>
+
+  <p>El PNUD estima que alrededor de 1,7 millones de estructuras se encontraban en las zonas afectadas por los terremotos.</p>
+
+  <p>No obstante, la cifra de daños no incluye las afectaciones a la infraestructura del país, las interrupciones económicas más amplias ni los costes de la reconstrucción a largo plazo. El organismo advierte de que el impacto total seguirá actualizándose a medida que se disponga de más información y que, habitualmente, el coste final suele situarse entre 1,5 y 3 veces el valor de los daños directos.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>20:15 - Venezuela | La zona cero de los terremotos de Venezuela, militarizada y con fuertes restricciones</h3>
+
+  <p>Los accesos al estado de La Guaira, epicentro de la devastación provocada por los dos terremotos registrados el pasado miércoles en Venezuela, permanecen este sábado fuertemente restringidos por efectivos policiales y militares, tal y como ordenó el Gobierno.</p>
+
+  <p>Las restricciones llegan después de que el viernes la ciudad colapsara por la gran cantidad de vehículos particulares que acudieron para llevar ayuda humanitaria y responder al llamamiento de los afectados, que solicitaban maquinaria para acelerar la remoción de escombros.</p>
+
+  <p>Cientos de policías intentan organizar el tránsito y dar prioridad a los vehículos que transportan suministros y equipos de rescate, lo que ha provocado importantes retenciones en la autopista Caracas-La Guaira.</p>
+
+  <p>Asimismo, el acceso de la prensa está siendo controlado y los periodistas son trasladados en un autobús autorizado por el Ministerio de Comunicaciones para recorrer un itinerario previamente establecido por las autoridades.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>20:00 - Venezuela | Exteriores eleva a seis los españoles fallecidos en Venezuela y mantiene 133 desaparecidos y 14 atrapados</h3>
+
+  <p>El último balance facilitado este sábado por el Ministerio de Asuntos Exteriores sobre la situación de los españoles afectados por los devastadores terremotos en Venezuela eleva de cinco a seis el número de fallecidos. Además, mantiene la cifra de 133 desaparecidos y 14 ciudadanos localizados, pero aún sepultados bajo los escombros.</p>
+
+  <p>«Exteriores insiste en que todas las líneas de emergencia consular, que se pueden consultar en las redes sociales del Ministerio y de la Embajada en Caracas, están abiertas y se pide a los españoles en Venezuela que las utilicen», señalaron fuentes del departamento.</p>
+
+  <p>El ministro de Asuntos Exteriores, Unión Europea y Cooperación, José Manuel Albares, explicó tras ofrecer el balance anterior que ya ha sido entregado el primer paquete financiero de la Agencia Española de Cooperación Internacional para el Desarrollo (AECID) destinado a cubrir las necesidades más urgentes.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>19:45 - Venezuela | La UME rescata a una persona con vida tras permanecer 72 horas atrapada bajo los escombros en La Guaira</h3>
+
+  <p>La Unidad Militar de Emergencias (UME) de España ha rescatado con vida a una persona que permaneció cerca de 72 horas atrapada bajo los escombros en la zona residencial de Vistamar, en La Guaira, una de las áreas más afectadas por los terremotos registrados en Venezuela.</p>
+
+  <p>El Ministerio de Defensa informó del rescate a través de una publicación en la red social X.</p>
+
+  <p>«Tras recibir información sobre posibles personas atrapadas en este edificio residencial, nuestros equipos realizan un primer reconocimiento y una búsqueda técnica para localizar y confirmar la presencia de víctimas bajo los escombros», explicó la UME en otra publicación difundida este sábado.</p>
+
+  <p>España ha desplegado en Venezuela un contingente formado por 59 militares de la UME, dos ingenieros del Ejército de Tierra y ocho unidades caninas para colaborar en las labores de búsqueda y rescate.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>19:30 - Venezuela | Portugal confirma la muerte de 7 nacionales y 34 lusodescendientes en los seísmos de Venezuela</h3>
+
+  <p>El Gobierno de Portugal informó este sábado de que entre las víctimas mortales de los devastadores terremotos registrados esta semana en Venezuela se encuentran siete ciudadanos portugueses y 34 lusodescendientes. Del total de 41 fallecidos, seis eran menores de edad.</p>
+
+  <p>Los datos, facilitados por una fuente del Ministerio de Exteriores, reducen en dos el número de fallecidos con nacionalidad portuguesa comunicado el viernes.</p>
+
+  <p>Por otro lado, las autoridades indicaron que ya han sido localizados 49 portugueses y lusodescendientes, mientras que otras 87 personas continúan desaparecidas, de las cuales 51 son hombres y 36 son mujeres.</p>
+
+  <p>Asimismo, confirmaron que los dos aviones enviados desde Portugal aterrizaron en Caracas con más de 60 especialistas para colaborar en las labores de búsqueda y rescate tras los terremotos.</p>
+
+  <p>Las aeronaves transportaban cerca de 23 toneladas de ayuda humanitaria, incluidos equipos de protección individual, material de búsqueda y rescate, equipos médicos, medicamentos, tiendas de campaña, generadores, alimentos y otros artículos esenciales, según las Fuerzas Armadas portuguesas.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>19:15 - Venezuela | El papa pide la solidaridad de la comunidad internacional con Venezuela tras los seísmos</h3>
+
+  <p>El papa León XIV expresó este sábado su cercanía con la población de Venezuela afectada por los terremotos y pidió que «no falte» la solidaridad de la comunidad internacional con el país.</p>
+
+  <p>«Deseo expresar nuestra cercanía, mía y de todo el Colegio Cardenalicio, a la población de Venezuela duramente golpeada por el violento terremoto de estos días», afirmó el pontífice al término del consistorio de cardenales de todo el mundo celebrado en el Vaticano.</p>
+
+  <p>León XIV aseguró sus oraciones «por las víctimas, sus familiares y por todos aquellos que padecen las consecuencias de estas tragedias» y encomendó al Señor a «todos los implicados en los auxilios».</p>
+
+  <p>Por último, el papa pidió que «no falte la solidaridad de la comunidad internacional con esta querida nación».</p>
+
+  <p>Tras los seísmos, León XIV envió una primera ayuda económica de 100.000 euros (unos 114.000 dólares al cambio actual) a Venezuela a través de la Limosnería Apostólica con el objetivo de atender las necesidades más urgentes de los damnificados.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>19:00 - Venezuela | Se elevan a 1.430 las personas fallecidas por los dos terremotos en Venezuela</h3>
+
+  <p>El presidente del Parlamento de Venezuela, Jorge Rodríguez, informó este sábado de que el número de fallecidos por los dos terremotos de magnitud 7,2 y 7,5 registrados el pasado miércoles ha ascendido a 1.430 personas.</p>
+
+  <p>Asimismo, señaló que el balance oficial cifra en 3.328 el número de personas heridas.</p>
+
+  <p>«A esta hora estamos contabilizando que 1.430 hermanos y hermanas han fallecido, lamentablemente han perdido la vida», declaró el legislador durante una alocución transmitida por el canal estatal VTV.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>18:45 - Venezuela | Venezuela distribuye 2.600 toneladas de alimentos y agua en La Guaira tras los terremotos</h3>
+
+  <p>El Gobierno de Venezuela informó este sábado de que ha distribuido 2.600 toneladas de alimentos y agua potable en el estado costero de La Guaira, el más afectado por los terremotos de magnitud 7,2 y 7,5 registrados el pasado miércoles, para atender a más de 69.000 familias afectadas.</p>
+
+  <p>La cuenta oficial Miraflores al Momento indicó, en un mensaje publicado en X, que los alimentos fueron repartidos durante la madrugada de este sábado.</p>
+
+  <p>En un vídeo compartido junto al mensaje, la presidenta encargada de Venezuela, Delcy Rodríguez, aseguró que entre los alimentos distribuidos se incluye proteína, mientras supervisaba la salida de los cargamentos desde un almacén.</p>
+
+  <p>Por otra parte, Miraflores al Momento publicó otro vídeo de una reunión encabezada por Rodríguez con el Estado Mayor, en la que participaron funcionarios de la Fuerza Armada Nacional Bolivariana (FANB), Protección Civil, bomberos, el ministro de Interior y Justicia, Diosdado Cabello, y el presidente del Parlamento, Jorge Rodríguez.</p>
+
+  <p>Además, la presidenta venezolana compartió otro vídeo en Telegram en el que se muestra el despliegue de maquinaria pesada en La Guaira para avanzar en las labores de remoción de escombros de las decenas de edificios y estructuras derrumbadas por los terremotos.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>18:30 - Venezuela | Macron anuncia la llegada de rescatistas franceses para ayudar a Venezuela tras los seísmos</h3>
+
+  <p>El presidente de Francia, Emmanuel Macron, anunció este sábado la llegada de un equipo de rescatistas de la Seguridad Civil francesa para apoyar a Venezuela en las labores de rescate tras los dos terremotos de magnitud 7,2 y 7,5 registrados el pasado miércoles, que han dejado al menos 920 muertos y 3.360 heridos.</p>
+
+  <p>«Nuestros rescatistas de la Seguridad Civil han llegado a Venezuela para prestar apoyo en las operaciones de rescate. Solidaridad y apoyo de Francia en esta terrible prueba», expresó Macron al compartir un vídeo del desembarco del equipo de emergencia.</p>
+
+  <p>El mandatario francés ya había anunciado previamente que la misión está integrada por 85 especialistas.</p>
+
+  <p>El contingente desplazado al país sudamericano está formado por bomberos, perros especializados en la localización de personas, operadores de drones y médicos forenses.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>18:15 - Venezuela | UNICEF alerta del riesgo para los niños que el terremoto ha separado de sus familias</h3>
+
+  <p>Los menores son «especialmente vulnerables» en situaciones como los terremotos que han sacudido Venezuela, ya que, además del riesgo de sufrir lesiones, pueden quedar separados de sus familias por fallecimientos o desplazamientos, según ha alertado el Fondo de Naciones Unidas para la Infancia (UNICEF).</p>
+
+  <p>Venezuela vive este sábado horas cruciales para el rescate de las víctimas atrapadas tras el derrumbe de edificios, especialmente en el estado de La Guaira, después de los dos terremotos de magnitud 7,2 y 7,5 registrados el pasado miércoles, que han dejado al menos 920 muertos y 3.360 heridos, según el último balance oficial.</p>
+
+  <p>«Cientos de personas tuvieron que abandonar sus hogares en cuestión de segundos, huyendo apenas con lo puesto mientras sus propias casas se desplomaban a su paso», recordó UNICEF, que añadió que «en estos momentos, los niños, niñas y las familias necesitan un apoyo vital».</p>
+
+  <p>Los equipos locales del organismo trabajan sobre el terreno desde el primer momento y han constatado que miles de menores están en riesgo de «separación familiar, desplazamiento, angustia e interrupciones en servicios como la atención sanitaria, el agua potable, la educación y la protección».</p>
+
+  <p>Se calcula que unos 3,9 millones de niños y niñas viven en las zonas afectadas por los fuertes terremotos, por lo que UNICEF está ultimando el envío de ayuda humanitaria.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>18:00 - Venezuela | La ONU estima en hasta 6,8 millones los afectados por los terremotos de Venezuela</h3>
+
+  <p>Hasta 6,8 millones de personas podrían haberse visto afectadas por los terremotos que sacudieron Venezuela el 24 de junio, según las estimaciones iniciales de la Organización Internacional para las Migraciones (OIM).</p>
+
+  <p>Las proyecciones se basan en el análisis de población y daños disponible hasta el momento e incluyen a cerca de dos millones de personas solo en Caracas, la capital. Además, ponen de relieve el «potencial impacto humanitario a gran escala» provocado por los seísmos.</p>
+
+  <p>La OIM cuenta con un análisis preliminar de imágenes por satélite que indica, por ejemplo, que el 31,5 % de los edificios de Catia La Mar, al norte de Caracas, ha sufrido daños.</p>
+
+  <p>Estos datos, obtenidos en colaboración con Microsoft AI for Good Lab, permiten identificar las zonas más afectadas y priorizar la entrega de asistencia humanitaria de emergencia.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>17:45 - Venezuela | Brasil anuncia el envío a Venezuela de otras dos aeronaves con medicamentos y suministros</h3>
+
+  <p>El Gobierno brasileño ha anunciado el envío este sábado a Venezuela de otras dos aeronaves cargadas de medicamentos y otros suministros como respuesta humanitaria frente al doble terremoto, que ha causado al menos 920 muertos.</p>
+
+  <p>En estos nuevos vuelos de la Fuerza Aérea Brasileña se transportarán 111.000 unidades de medicamentos y diverso material sanitario, como antibióticos, analgésicos, guantes y mascarillas, según un comunicado de la Presidencia.</p>
+
+  <p>Los kits médicos enviados pueden cubrir las necesidades de unas 1.500 personas durante un mes, según estimaciones de las autoridades.</p>
+
+  <p>Además, las aeronaves llevarán un hospital de campaña operado por 48 militares y 100 purificadores de agua que serán donados al Gobierno venezolano.</p>
+
+  <p>«El país permanece a disposición de las autoridades venezolanas y organismos internacionales para ampliar el apoyo humanitario conforme a las necesidades identificadas», añade la nota oficial.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>17:30 - Venezuela | El cierre del consulado agrava la angustia de los venezolanos en Chile: «Estamos botados»</h3>
+
+  <p>A la angustia de vivir en la distancia los terremotos más devastadores de la historia reciente de Venezuela se suma el vacío y la desprotección que siente la comunidad venezolana en Chile tras dos años sin consulado y sin interlocutores oficiales que canalicen información en estas horas críticas sobre desaparecidos.</p>
+
+  <p>El miércoles, cuando el país caribeño sufrió dos terremotos de magnitud 7,2 y 7,5 en menos de un minuto, que ya dejan 920 muertos según los últimos datos oficiales, el consulado seguía cerrado y la comunidad venezolana buscaba apoyo en distintos restaurantes venezolanos de la capital chilena.</p>
+
+  <p>«No hay ningún lugar oficial donde ir a buscar información. Toda la información la hemos tenido a través de familiares, de reposteos en redes, de poner fotos en Instagram», señaló Estefany González a la agencia EFE.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>17:15 - Venezuela | Rescatistas mexicanos mantienen la búsqueda de supervivientes tras el terremoto en Venezuela</h3>
+
+  <p>Desde Los Palos Grandes, en Caracas, el rescatista mexicano Héctor Méndez declaró al canal estatal Venezolana de Televisión que se encuentra por tercera vez en el país y que él y su equipo trabajan en la zona desde la noche del viernes.</p>
+
+  <p>«No nos vamos a mover hasta que terminemos porque hicimos un compromiso moral y los topos aztecas somos un grupo de palabra», subrayó Méndez.</p>
+
+  <p>Por otra parte, el ministro de Defensa de Venezuela, Gustavo González López, y el mayor general Kevin J. Jarrard del Cuerpo de Marines de Estados Unidos afinan estrategias en las instalaciones del Aeropuerto Internacional Simón Bolívar de Maiquetía, en La Guaira, inoperativo debido a los daños derivados del terremoto.</p>
+
+  <p>«Se coordina el buen empleo militar para garantizar el mejor despliegue logístico, fundamental en el puente de asistencia humanitaria y atención integral a las víctimas del reciente movimiento telúrico», publicó el Ministerio de Defensa en su cuenta de Telegram.</p>
+
+  <p>Además, supervisaron las labores destinadas a la pronta recuperación y estabilización de las pistas de aterrizaje e infraestructura general del principal aeropuerto del país.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>17:00 - Venezuela | Venezuela vive horas cruciales para el rescate de víctimas, a casi 72 horas del terremoto</h3>
+
+  <p>Venezuela vive horas cruciales para el rescate de las víctimas que quedaron atrapadas tras el desplome de edificios, especialmente en el estado La Guaira, debido a los dos terremotos de magnitud 7,2 y 7,5 del pasado miércoles.</p>
+
+  <p>La presidenta encargada de Venezuela, Delcy Rodríguez, aseguró en la madrugada de hoy que la prioridad del Gobierno y de los diferentes cuerpos de seguridad es el rescate de las personas que han quedado atrapadas.</p>
+
+  <p>El ministro venezolano de Comunicación, Miguel Pérez Pirela, compartió en su cuenta de Telegram un video de maquinaria trasladándose a La Guaira, donde habitantes han pedido ayuda desde el viernes y han utilizado herramientas propias para buscar personas entre los escombros.</p>
+
+  <p>«Gigantesca cantidad de maquinaria pesada sigue llegando a La Guaira para salvar vidas», escribió el ministro en el mensaje que acompaña el video.</p>
+
+  <p>En Caracas, el alcalde del municipio de Chacao, Gustavo Duque, indicó que en el edificio Don Pepe ya no hay personas con vida tras las evaluaciones realizadas por los equipos de rescate.</p>
+
+  <p>«Quiero decirle con total claridad y sinceridad que en el edificio Don Pepe ya se hicieron todos los estudios. El comandante de los bomberos certificó que lamentablemente ya no hay personas con vida», explicó en un vídeo publicado en Instagram.</p>
+
+  <p>Sobre el edificio Petunia, detalló que rescatistas mexicanos y argentinos han accedido a las zonas posibles, aunque la estructura presenta grandes dificultades por el peso de sus placas.</p>
+
+  <p>«Vamos a hacer todo lo posible por rescatar a personas con vida, pero es complejo. Ellos mismos han reconocido que es un trabajo complejo», añadió Duque.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>16:30 - Venezuela | El Gobierno de Canarias pide prudencia y desaconseja el acopio de ayuda para Venezuela</h3>
+
+  <p>El portavoz del Gobierno de Canarias, Alfonso Cabello, ha instado a la «prudencia» de la población en Canarias ante el acopio de medicamentos y alimentos, una ayuda humanitaria que finalmente será coordinada por los países vecinos. «Está activo el Centro de Coordinación Internacional, que es el que abordará las necesidades sobre el terreno».</p>
+
+  <p>«Lo que hemos hecho es activar en nuestras 22 entidades en Venezuela centros de acopio de donaciones, y son ellos quienes lo están distribuyendo desde otras zonas del país a las zonas más afectadas», ha explicado.</p>
+
+  <p>Además, ha indicado que el Gobierno de Canarias trabaja en analizar las necesidades de la colonia canaria en Venezuela por si hubiera algún tipo de medicamento específico que se precise y que pueda estar en otro punto del país, con el fin de que pueda llegar «de forma rápida» allí donde se necesite.</p>
+
+  <p>«Seguimos analizando continuamente y en conversación constante con las entidades», ha agregado.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>16:15 - Venezuela | El Gobierno de Canarias continúa «sin novedades» sobre los canarios desaparecidos en Venezuela</h3>
+
+  <p>El portavoz del Gobierno de Canarias, Alfonso Cabello, ha señalado este sábado que el Ejecutivo continúa «a la espera» de conocer más datos acerca del «importante» número de canarios desaparecidos en Venezuela.</p>
+
+  <p>En declaraciones a la Televisión Canaria, ha transmitido la «esperanza» que mantiene el Ejecutivo en localizar con vida a los desaparecidos, sobre los que aún no se tienen novedades.</p>
+
+  <p>«A cada momento vemos que hay rescates que nos están sorprendiendo a todos, pero seguimos a la espera de que se nos vaya comunicando más información por parte de la Dirección General de Consulados», ha señalado.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>14:45 - Venezuela | El equipo de emergencias madrileño rescata a tres personas tras el terremoto en Venezuela</h3>
+
+  <p>El Equipo de Emergencia y Respuesta Inmediata de la Comunidad de Madrid (ERICAM) ha logrado encontrar a una persona mayor y sus dos nietos entre los escombros provocados por los terremotos que han devastado Venezuela, según ha informado el Servicio de Emergencias 112 de la Comunidad de Madrid.</p>
+
+  <p>Se trata de los primeros rescatados por el equipo de emergencias madrileño que viajó el pasado viernes a Venezuela como parte de la ayuda desplegada por el Gobierno regional tras los seísmos que han afectado al país.</p>
+
+  <p>Este contingente trabaja en la zona de La Guaira, donde los perros de la Unidad Canina están resultando clave en las labores de búsqueda y localización de víctimas, según ha destacado Emergencias 112 de la Comunidad de Madrid en la red social X.</p>
+
+  <p>En total, el dispositivo está formado por 40 efectivos, entre bomberos especialistas en rescate en estructuras colapsadas y profesionales del SUMMA112, además de cuatro perros de la Unidad Canina.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>14:30 - Venezuela | Un equipo de Países Bajos llega a Caracas para apoyar en labores de búsqueda tras los seísmos</h3>
+
+  <p>El equipo de rescate enviado por el Gobierno de Países Bajos ya ha aterrizado en Caracas para colaborar en las labores de salvamento tras los fuertes terremotos sufridos por Venezuela, que han causado 920 fallecidos según el último balance oficial.</p>
+
+  <p>El contingente de Búsqueda y Rescate Urbano (USAR) está formado por 64 especialistas, entre ellos bomberos, policías, ingenieros, médicos y guías de perros de rescate, además de ocho canes adiestrados para localizar víctimas entre los escombros.</p>
+
+  <p>La ciudad portuaria de Macuto, situada cerca del epicentro de la catástrofe, servirá como base de operaciones del equipo durante la misión.</p>
+
+  <p>El Gobierno neerlandés explicó que el despliegue se desarrollará mediante turnos continuos, con especial atención a la seguridad, la coordinación con los servicios locales de emergencia y el respeto a las víctimas. Venezuela mantiene fronteras marítimas con Aruba, Curazao y Bonaire, territorios caribeños vinculados a la corona neerlandesa.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>14:15 - Venezuela | EE.UU. reafirma su apoyo a Venezuela tras los terremotos</h3>
+
+  <p>La presidenta encargada informó este viernes de que mantuvo conversaciones con el presidente de Estados Unidos, Donald Trump, y con el secretario de Estado, Marco Rubio, quienes ratificaron el respaldo de Washington a Venezuela tras los dos terremotos registrados esta semana.</p>
+
+  <p>«Reafirmaron su compromiso de apoyar los esfuerzos de respuesta mediante el envío de rescatistas, equipos especializados, apoyo a los refugios temporales y asistencia humanitaria para las familias afectadas», explicó Rodríguez a través de su cuenta de Telegram.</p>
+
+  <p>Además, la mandataria se reunió con expertos estadounidenses para evaluar las operaciones de rescate y coordinar la atención a las víctimas de los seísmos, que dejan al menos 920 fallecidos y 3.360 heridos, según el último balance disponible.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>14:08 - Venezuela | Galería de imágenes del terremoto en Venezuela</h3>
+
+<p><iframe width="560" height="315"
+src="https://www.youtube.com/embed/lxRhfxaDYss"
+title="YouTube video player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe></p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>14:00 - Venezuela | Venezuela ha recibido a más de 1.600 rescatistas para atender a víctimas de los terremotos</h3>
+
+  <p>Venezuela ha recibido a más de 1.600 rescatistas internacionales para atender a las víctimas de los terremotos de magnitud 7,2 y 7,5 registrados el pasado miércoles, según informó este sábado el vicecanciller venezolano para Europa y América del Norte, Oliver Blanco.</p>
+
+  <p>«En las últimas horas Venezuela ha recibido 17 vuelos con más de 1.600 integrantes de equipos de rescate y en las próximas 24 horas se espera la llegada de 25 vuelos adicionales. Agradecemos el respaldo y solidaridad de la comunidad internacional», señaló Blanco en su cuenta de X.</p>
+
+  <p>Equipos de rescate procedentes de El Salvador, México, República Dominicana, Suiza, Ecuador, España, Chile, Colombia, Países Bajos, Italia y Estados Unidos ya han llegado al país, mientras que se espera la incorporación de efectivos de otros diez países, según indicó la presidenta encargada, Delcy Rodríguez.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>13:45 - Venezuela | Plus Ultra reanudará sus vuelos a Venezuela el próximo martes 30 de junio</h3>
+
+  <p>La aerolínea Plus Ultra ha informado este sábado de la reanudación, el próximo martes 30 de junio, de sus rutas entre Venezuela y España, después de que fueran suspendidas tras los terremotos que han sacudido el país y han provocado al menos 589 muertes y miles de heridos.</p>
+
+  <p>Según ha informado la compañía, las diferentes operaciones utilizarán el aeropuerto Arturo Michelena de la ciudad de Valencia (Venezuela), donde los pasajeros deberán presentarse cuatro horas antes del despegue de sus vuelos.</p>
+
+  <p>Plus Ultra operará vuelos de Madrid a Valencia los días 30 de junio, 2, 4, 7, 9 y 11 de julio, mientras que los trayectos de regreso a Madrid se realizarán los días 1, 2, 5, 7, 9 y 12 de julio.</p>
+
+  <p>La aerolínea también mantiene su ruta entre Valencia y Tenerife, con vuelos programados para los días 5 y 12 de julio en ambos sentidos.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>13:30 - Venezuela | La Aecid pide priorizar las donaciones económicas para Venezuela y desaconseja los envíos materiales</h3>
+
+  <p>La Agencia Española de Cooperación Internacional para el Desarrollo (Aecid) ha recomendado a la ciudadanía y a las instituciones priorizar las donaciones económicas frente a los envíos de material para ayudar a los afectados por los terremotos registrados el 24 de junio en Venezuela, al considerar que las aportaciones en especie pueden dificultar la gestión logística de los actores humanitarios y ralentizar la gestión de la emergencia.</p>
+
+  <p>Ante las numerosas muestras de solidaridad recibidas desde España, la Dirección de Acción Humanitaria (DAH) de la Aecid ha agradecido el apoyo de la ciudadanía, aunque insiste en que las ayudas económicas son en este momento la forma más útil y eficiente de colaborar.</p>
+
+  <p>En este contexto, la agencia ha activado los instrumentos de acción humanitaria de España con el objetivo de contribuir a la atención de la población afectada, facilitar el acceso a la ayuda y respaldar las labores de respuesta en las zonas más afectadas por el seísmo.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>13:15 - Venezuela | El Gobierno eleva a 133 los españoles desaparecidos y mantiene 5 fallecidos y 14 atrapados bajo escombros</h3>
+
+  <p>El último balance oficial facilitado este sábado por el Gobierno sobre la situación de los españoles afectados por los devastadores seísmos del jueves en Venezuela eleva de 119 a 133 el número de desaparecidos y mantiene las cifras de cinco fallecidos y 14 ciudadanos localizados, pero sepultados bajo los escombros provocados por los temblores.</p>
+
+  <p>El ministro de Asuntos Exteriores, Unión Europea y Cooperación, José Manuel Albares, ha explicado además que ya ha sido entregado el primer paquete financiero de la AECID para cubrir las primeras necesidades de la emergencia.</p>
+
+  <p>Albares también ha confirmado la llegada de los primeros rescatistas españoles, tanto de la Unidad Militar de Emergencias (UME) como de los Bomberos de la Comunidad de Madrid.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>12:46 - Venezuela | Canarias ofrece a Venezuela una veintena de profesionales especializados</h3>
+
+  <p>El Gobierno de Canarias ha ofrecido al Estado una capacidad máxima de hasta 19 profesionales especializados para colaborar en la respuesta internacional ante la emergencia registrada en Venezuela.</p>
+
+  <p>La propuesta será remitida al Centro Nacional de Emergencias (CENEM), que la trasladará al Mecanismo Europeo de Protección Civil, que coordinará las capacidades aportadas por los distintos países y determinará, en función de las necesidades, qué recursos serán finalmente movilizados.</p>
+
+</div>
+
+<div class="noticia">
+
+  <h3>12:29 - Venezuela | Recomiendan priorizar donaciones económicas a Venezuela</h3>
+
+  <p>La Agencia Española de Cooperación Internacional para el Desarrollo (Aecid) ha recomendado a la ciudadanía y a las instituciones priorizar las donaciones económicas frente a los envíos de material para ayudar a los afectados por los terremotos registrados el 24 de junio en Venezuela, al considerar que las aportaciones en especie pueden dificultar la gestión logística de los actores humanitarios y ralentizar la gestión de la emergencia.</p>
+
+</div>
+
+<div class="noticia">
+  <h3>12:00 - Venezuela | Alertan sobre vídeos engañosos sobre los terremotos en Venezuela</h3>
+
+  <p>Tras el doble terremoto registrado en Venezuela este miércoles, usuarios en redes sociales han aprovechado para difundir contenidos engañosos que atribuyen a los sismos vídeos descontextualizados o de incidentes previos que no tienen que ver con la catástrofe.</p>
+
+  <p>Las publicaciones presentaban como consecuencias del terremoto supuestas explosiones, tsunamis, derrumbes de edificios y roturas de infraestructuras. Sin embargo, EFE Verifica ha constatado que esas piezas concretas no tienen relación con los seísmos.</p>
+
+</div>
+
+<div class="noticia">
+  <style>
+    .noticia img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 20px 0;
+    }
+  </style>
+
+  <h3>10:47 - Venezuela | Los equipos de rescate buscan a 14 ciudadanos españoles bajo los escombros</h3>
+
+  <img src="https://cdn.rtvc.es/archivos/2026/06/Terremoto-Venezuela-recuperacion-en-escombros-EP-27-de-junio-de-2026.webp" alt="Terremoto Venezuela" />
+
+  <p>Rescatadores acceden a un edificio colapsado en Venezuela. EP</p>
+
+  <p>Los equipos de rescate se afanan en hallar a los 14 ciudadanos españoles bajo los escombros que han dejado los terremotos registrados este jueves en Venezuela, mientras el número de fallecidos se mantiene en cinco y el de desaparecidos es de 133.</p>
+
+  <p>Se trata del último balance del Ministerio de Asuntos Exteriores según los datos facilitados en un audio por el propio ministro José Manuel Albares, que señala que tanto el equipo de la UME como de los Bomberos de la Comunidad de Madrid ya se encuentran sobre el terreno en trabajos de rescate de desaparecidos.</p>
+
+  <p>Albares destaca que el primer paquete de la Agencia Española de Cooperación Internacional para el Desarrollo (AECID) con material de primeros auxilios, como mantas, esterillas o pastillas potabilizadoras también ha sido entregado a las autoridades venezolanas.</p>
+</div>
+
+<div class="noticia">
+  <h3>10:14 - Venezuela | Delcy Rodríguez agradece al rey Felipe VI su solidaridad</h3>
+
+  <p>La presidenta encargada de Venezuela, Delcy Rodríguez, ha agradecido al rey Felipe VI la solidaridad expresada a través de su mensaje de condolencias por las víctimas de los devastadores terremotos que sacudieron el pasado jueves el norte del país y que dejan ya 920 muertos y más de 3.300 heridos.</p>
+
+  <p>«He recibido un mensaje de Su Majestad el Rey de España, Felipe VI, en el que expresa sus condolencias por las víctimas de los fuertes sismos que han afectado a Venezuela, así como su solidaridad con las familias afectadas y su apoyo a las labores de rescate y recuperación. Agradecemos y valoramos estas expresiones de solidaridad transmitidas hacia nuestro pueblo, en estos momentos de profunda dificultad», ha manifestado la presidenta encargada en su cuenta de Telegram.</p>
+</div>
+
+<div class="noticia">
+  <h3>09:55 - Venezuela | Carlos III expresa su solidaridad con Venezuela</h3>
+
+  <p>El rey británico Carlos III y su esposa, Camila, han expresado su «profunda tristeza» por el impacto devastador del doble terremoto ocurrido el pasado miércoles en Venezuela y se han solidarizado con las víctimas de los dos sismos, que dejaron al menos 920 muertos y 3.360 heridos.</p>
+
+  <p>«Mi esposa y yo hemos recibido con profunda tristeza la noticia de los devastadores terremotos que han golpeado su país y de la trágica pérdida de vidas y el sufrimiento que han causado», afirmó el monarca en un mensaje emitido anoche dirigido «al pueblo venezolano».</p>
+
+  <p>«En estos momentos tan difíciles, enviamos nuestra más sincera solidaridad a todos aquellos que han perdido a sus seres queridos, sus hogares y sus medios de vida», añadió.</p>
+</div>
+
+<div class="noticia">
+  <h3>09:46 - Venezuela | Terremotos en Venezuela | Galería de imágenes</h3>
+
+<p><iframe width="560" height="315"
+src="https://www.youtube.com/embed/_VtoGyprnrU"
+title="YouTube video player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe></p>
+
+</div>
+
+<div class="noticia">
+  <h3>08:56 - Venezuela | Delcy Rodríguez dice que la prioridad ahora es rescatar a las personas aún atrapadas</h3>
+
+  <p>La presidenta encargada de Venezuela, Delcy Rodríguez, aseguró este sábado que la prioridad en este momento del Gobierno y de los diferentes cuerpos de seguridad que actúan en el país es lograr rescatar de los escombros a las personas que han quedado atrapadas tras el doble terremoto sufrido hace 72 horas.</p>
+
+  <p>«El proceso de rescate de las personas que están con vida es nuestra prioridad, tanto de los rescatistas venezolanos, como de los de protección civil y de otros cuerpos» que están actuando en esta tragedia, aseguró Rodríguez en una comparecencia transmitida por la red Instagram, en la que no dio nuevos datos sobre el número de fallecidos o desaparecidos.</p>
+</div>
+
+<div class="noticia">
+  <h3>08:49 - Venezuela | Puedes ver la actualidad de Venezuela en GALERÍA</h3>
+</div>
+
+<div class="noticia">
+  <h3>08:32 - Venezuela | Delcy Rodríguez agradece la ayuda de EEUU por la crisis generada por los terremotos en Venezuela</h3>
+
+  <p>La presidenta encargada de Venezuela, Delcy Rodríguez, se ha mostrado «profundamente agradecida» este sábado tras mantener una conversación telefónica con el presidente de Estados Unidos, Donald Trump, y su secretario de Estado, Marco Rubio, donde Washington ha confirmado el envío de ayuda humanitaria para hacer frente a la crisis provocada por los devastadores terremotos del pasado jueves, que han dejado, hasta el momento, un balance de 920 muertos y 3.360 heridos.</p>
+
+  <p>«Recibí una llamada del presidente Trump y del secretario de Estado, quienes reafirmaron el apoyo del Gobierno de los Estados Unidos durante este momento difícil para Venezuela. Estamos profundamente agradecidos por este gesto de amistad y cooperación», ha asegurado la mandataria venezolana.</p>
+</div>
+
+<hr style="border:0;height:6px;background:#d40000;margin:30px 0;border-radius:10px;">
+
+<div class="noticia">
+  <h3>20:20 - Venezuela | Canarias refuerza la atención sanitaria a los canarios residentes en Venezuela</h3>
+
+  <p>El archipiélago y el país caribeño están unidos por profundos vínculos humanos, culturales y afectivos, como demuestra la amplia comunidad venezolana en Canarias (unos 90.000) y los 55.000 canarios establecidos allí.</p>
+
+  <p>Entre las medidas puestas en marcha, el Gobierno de Canarias habilitará un servicio especial de atención sanitaria dirigido a los canarios y sus descendientes residentes en Venezuela. Durante el fin de semana se dispondrán distintos centros de salud y puntos de atención médica.</p>
+</div>
+
+<div class="noticia">
+  <h3>20:10 - Venezuela | España se vuelca con Venezuela y se organiza para sostener la ayuda en el tiempo</h3>
+
+  <p>Comunidades autónomas, ayuntamientos, organizaciones religiosas, vecinales y ONGs se han puesto manos a la obra para ayudar a Venezuela, que en esta fase inicial necesita con urgencia recursos para buscar supervivientes antes de que pasen las primeras 72 horas críticas.</p>
+
+  <p>La tragedia no solo ha conmocionado a los casi 380.000 venezolanos que aproximadamente hay censados en España, pues se trata de una emergencia de gran magnitud en un país unido a los españoles por históricos lazos culturales y personales.</p>
+
+  <p>La ayuda está siendo coordinada por el Gobierno central, que recaba las aportaciones de las otras administraciones, mientras numerosas organizaciones han puesto en marcha campañas solidarias para captar recursos y también recogida de material sanitario y alimentos infantiles no perecederos.</p>
+
+  <p>Las autoridades han insistido en que el abastecimiento se está coordinando desde los países vecinos de Venezuela para hacer más rápida y eficaz su distribución y que las donaciones deben hacerse por canales seguros.</p>
+</div>
+
+<div class="noticia">
+  <h3>20:00 - Venezuela | Banco Santander hará una donación para ayuda humanitaria tras los terremotos de Venezuela</h3>
+
+  <p>La presidenta del Banco Santander, Ana Botín, ha anunciado este viernes una donación a Cruz Roja y a Acción contra el Hambre para respaldar la ayuda humanitaria tras los terremotos ocurridos en el norte de Venezuela.</p>
+
+  <p>En una publicación en su perfil de Instagram, la directiva ha informado que la iniciativa se complementa con la habilitación de canales en la entidad para facilitar aportaciones individuales a través de bizum y cuentas bancarias a las dos organizaciones.</p>
+</div>
+
+<div class="noticia">
+  <h3>19:50 - Venezuela | EEUU envía aeronaves militares, buques navales y ayuda de la Fuerza Espacial</h3>
+
+  <p>Las Fuerzas Armadas estadounidenses enviaron este viernes a Venezuela aeronaves militares, buques navales, helicópteros y ayuda de la Fuerza Espacial (Space Force) tras los terremotos en el país suramericano que suman más de 900 muertos.</p>
+
+  <p>El Comando Sur de Estados Unidos (Southcom) informó en un comunicado del envío de dos aviones C-17 de la Fuerza Aérea con equipos de rescate urbano desde Los Ángeles y Fairfax (Virginia), mientras que una tercera aeronave traslada material logístico a Caracas.</p>
+
+  <p>Además, aeronaves MV-22 Osprey del Cuerpo de Marines están movilizando un equipo de evaluación de aeródromos para apoyar las operaciones en las zonas afectadas, agregó el organismo militar, con sede en Miami.</p>
+
+  <p>El despliegue incluye también los buques USS Fort Lauderdale y USS Billings en «aguas cercanas» a Venezuela para apoyo y asistencia, mientras que tres helicópteros CH-47 Chinook del Ejército de EE.UU., junto con personal de la Fuerza de Tarea Conjunta-Bravo, partirán desde Honduras para el transporte de personal y suministros.</p>
+</div>
+
+<div class="noticia">
+  <h3>19:40 - Venezuela | Sheinbaum traslada a Delcy Rodríguez el apoyo de México a Venezuela tras los terremotos</h3>
+
+  <p>La presidenta de México, Claudia Sheinbaum, ha mantenido este viernes una llamada telefónica con la presidenta encargada de Venezuela, Delcy Rodríguez, en la que le ha trasladado la solidaridad y el apoyo al país sudamericano tras unos devastadores terremotos que han dejado, al menos, 589 muertos y 2.980 heridos.</p>
+
+  <p>«Hoy tuve llamada telefónica con la presidenta encargada de Venezuela, Delcy Rodríguez, a quien expresé condolencias por las víctimas de los terremotos y reafirmé nuestro apoyo al pueblo venezolano. México ya despliega ayuda humanitaria en las zonas afectadas; estamos atentos a necesidades adicionales», ha publicado la mandataria mexicana en sus redes sociales.</p>
+
+  <p>«En momentos difíciles, nuestra nación es solidaria con países hermanos», ha añadido Sheinbaum.</p>
+</div>
+
+<div class="noticia">
+  <h3>19:30 - Venezuela | Saqueos en medio del caos en zonas más golpeadas por el doble terremoto en Venezuela</h3>
+
+  <p>Cientos de personas saquearon este viernes comercios en el centro de la localidad de Catia La Mar, una de las más golpeadas por los terremotos ocurridos el miércoles en el país.</p>
+
+  <p>Salieron de los negocios cargando grandes bolsas de comida y bebidas, en un ambiente de crispación, tensión y angustia.</p>
+
+  <p>Aunque la policía está desplegada en muchas zonas, la cantidad de gente en las calles está desbordando la situación.</p>
+
+  <p>Minutos después llegó a la zona un gran contingente de camiones con la bandera de China, un estrecho aliado de Venezuela, con ayuda.</p>
+
+  <p>También personas particulares han llevado a la zona víveres en camiones y coches particulares.</p>
+</div>
+
+<div class="noticia">
+  <h3>19:20 - Venezuela | Un sismo de 5,2 sacude a República Dominicana y evacúan preventivamente edificios en la capital</h3>
+
+  <p>Un sismo de magnitud 5,2 sacudió este viernes República Dominicana, sin que en un primer momento se haya informado de daños personales o materiales, aunque sí de evacuaciones preventivas en la capital del país.</p>
+
+  <p>El temblor tuvo lugar a las 12:06 hora local (16:06 GMT) con epicentro en el mar Caribe y magnitud de 5,2, según el Centro Nacional de Sismología dominicano.</p>
+
+  <p>Por su parte, el Servicio Geológico de Estados Unidos registró una magnitud de 5 en la escala de Richter y situó el epicentro a 51 kilómetros al sur de Boca Yuma (sureste de Dominicana).</p>
+
+  <p>La Agencia EFE constató que algunas personas evacuaron edificios de oficinas en Santo Domingo, incluidos organismos gubernamentales.</p>
+</div>
+
+<div class="noticia">
+  <h3>19:10 - Venezuela | Registrado un temblor de magnitud 5,4 al oeste de Puerto Rico</h3>
+
+  <p>Un temblor de magnitud 5,4 se registró este viernes a 75 kilómetros al oeste-suroeste de la isla de Mona, entre Puerto Rico y República Dominicana, informó la Red Sísmica de Puerto Rico (RSPR).</p>
+
+  <p>Según este organismo, el seísmo se sintió a las 12:06 hora local (16:06 GMT) con una intensidad máxima de II en Hormigueros, municipio en el oeste de Puerto Rico.</p>
+
+  <p>La RSPR aseguró que no hay aviso, advertencia o vigilancia de tsunami para Puerto Rico e Islas Vírgenes.</p>
+
+  <p>Este es el temblor más cercano a Puerto Rico desde los dos terremotos de magnitud 7,2 y 7,5 ocurridos el pasado miércoles en Venezuela, que provocaron un aviso de tsunami en la isla y la zona del Caribe.</p>
+</div>
+
+<div class="noticia">
+  <h3>19:00 - Venezuela | Ascienden a 920 los muertos y 3.360 los heridos en Venezuela tras el doble terremoto</h3>
+
+  <p>El presidente del Parlamento de Venezuela, el chavista Jorge Rodríguez, ha informado este jueves de que los dos terremotos ocurridos el miércoles en su país ya dejan 920 muertos y 3.360 heridos.</p>
+
+  <p>«Debemos anunciar con dolor, porque son nuestras hermanas y nuestros hermanos, que 920 personas han fallecido por la acción violentísima de los terremotos del 24 de junio», ha declarado Rodríguez en una alocución transmitida por el canal estatal Venezolana de Televisión (VTV).</p>
+</div>
+
+<div class="noticia">
+  <h3>18:50 - Venezuela | Se elevan a cinco los españoles muertos en los terremotos de Venezuela, 119 desaparecidos y 14 bajo los escombros</h3>
+
+  <p>El número de españoles que han fallecido en los terremotos registrados en Venezuela este jueves asciende ya a cinco, mientras que el de desaparecidos es de 119, según el último balance del Ministerio de Asuntos Exteriores.</p>
+
+  <p>Sigue habiendo 14 españoles localizados bajo los escombros, que, según Exteriores, centran los esfuerzos de los equipos de rescate.</p>
+</div>
+
+<div class="noticia">
+  <h3>18:40 - Venezuela | Los desaparecidos por los seísmos podrían ser 50.000, según cifras que maneja la ONU</h3>
+
+  <p>El número de desaparecidos por los seísmos que sacudieron este miércoles el norte de Venezuela podría ascender a 50.000, según cifras no confirmadas que ha recibido la Oficina de Coordinación de Asuntos Humanitarios de Naciones Unidas.</p>
+
+  <p>Fuentes de la oficina indicaron a EFE que manejan esas cifras, no atribuibles directamente a la ONU, junto a la de 589 muertos ya confirmados y reportados por las autoridades venezolanas, y la de 2.980 heridos.</p>
+</div>
+
+<div class="noticia">
+  <h3>18:30 - Venezuela | Rosa Dávila, devastada por la muerte de Chabela: «El dolor es inmenso»</h3>
+
+  <p>La presidenta del Cabildo de Tenerife, Rosa Dávila, ha reconocido que no logra asimilar la muerte de Chabela Jara, que le da «nombre propio» a la tragedia que se vive en Venezuela.</p>
+
+  <p>«Cuando conocí la tragedia de Venezuela, una de las primeras cosas que hice fue llamarte para saber si estabas bien. Llamé una y otra vez, esperando escuchar tu voz al otro lado. Pero nunca respondiste. Hoy sé que, mientras intentaba localizarte, tu edificio ya estaba en el suelo. El dolor es inmenso. Hace más de 30 años que te conocí, Chabela, y tu partida deja en mí una tristeza profunda y un vacío difícil de expresar. Cuesta aceptar una pérdida tan dura, tan injusta y tan cruel», ha comentado en su perfil de Facebook.</p>
+
+  <p>Dávila ha apuntado también que solo le queda «abrazar en la distancia» a su familia y a todos los que la quisieron.</p>
+
+  <p>«Yo me quedo con tu recuerdo, con tu cariño y con todos estos años de amistad. Tu compromiso con Canarias y con tu partido, Coalición Canaria. Estoy orgullosa de tu contribución a lo largo de los años con nuestros compatriotas en Venezuela. Descansa en paz, querida Chabela. Siempre estarás en mi corazón», ha explicado.</p>
+</div>
+
+<div class="noticia">
+  <h3>18:20 - Venezuela | Ana Oramas despide con emoción a Chabela Jara y destaca su legado entre los canarios de Venezuela</h3>
+
+  <p>La vicepresidenta primera del Parlamento, Ana Oramas, ha expresado también su «profunda tristeza» tras dos días de incertidumbre por el fallecimiento de Chabela Jara.</p>
+
+  <p>«Todos esperábamos el milagro, pero no ha podido ser. Fue mi gran amiga. Con ella recorrí todo Venezuela durante más de 27 años, desde Mérida a Barquisimeto, Valencia, Ciudad Bolívar o La Guaira, donde estaba su casa y su querido centro, donde empezó a trabajar con Antonio Jiménez por tantos compatriotas», ha señalado.</p>
+
+  <p>Oramas ha añadido: «Hoy te despido amiga, arropando a tus cuatro hijos a los que tanto querías, y agradeciéndote tu trabajo de tantos años por los canarios en Venezuela. Descansa en paz amiga», en un mensaje publicado en la red social ‘X’.</p>
+</div>
+
+<div class="noticia">
+  <h3>18:10 - Venezuela | Clavijo, tras la muerte de Chabela Jara: «Dedicó su vida a cuidar, acompañar y defender a nuestra gente en Venezuela»</h3>
+
+  <p>El presidente del Gobierno de Canarias, Fernando Clavijo, ha expresado este viernes su «dolor» por la muerte de Chabela Jara, directora de la oficina del Ejecutivo en Venezuela, fallecida en La Guaira durante los dos terremotos.</p>
+
+  <p>«Hoy me cuesta encontrar las palabras. Me viene a la mente el trabajo incansable de Chabela, el trabajo por mejorar la vida de los canarios en Venezuela, horas de conversaciones. Hoy la despido con dolor y con la gratitud de saber que dedicó su vida a cuidar, acompañar y defender a nuestra gente en Venezuela. Fue una compañera leal, una mujer generosa y una canaria imprescindible al otro lado del Atlántico. Todo mi cariño a su familia, a sus seres queridos y a la colectividad canaria en Venezuela. Gracias por tanto, Chavela», ha escrito en la red social ‘X’.</p>
+</div>
+
+<div class="noticia">
+  <h3>18:00 - Venezuela | Desplegados 25 equipos de rescatistas en Venezuela de 17 países distintos</h3>
+
+  <p>Al menos 17 países han movilizado un total de 25 equipos que se están desplazando urgentemente a Venezuela, con cerca de un millar de efectivos, para ayudar en las tareas de búsqueda y rescate de supervivientes tras el doble terremoto registrado este miércoles, que deja 589 fallecidos y 2.980 heridos.</p>
+
+  <p>Según ha informado este viernes el portavoz de la Oficina de Coordinación de Asuntos Humanitarios de la ONU (OCHA), Jens Laerke, la «máxima prioridad» es trasladar estos equipos a las zonas de rescate. «Los terremotos son una de las catástrofes más devastadoras que pueden ocurrir en cualquier país. Es realmente algo aterrador. Pero lo que estamos viendo ahora mismo es también una movilización internacional en su máxima expresión», ha señalado.</p>
+
+  <p>Laerke ha subrayado que el sistema humanitario internacional «está actuando con gran rapidez y a gran escala» para responder a la crisis en Venezuela. Equipos de Chile, Colombia, El Salvador, España, Italia, México, Suiza y Estados Unidos ya se encuentran en el país, mientras que Reino Unido, República Checa, Ecuador, Francia, Alemania, Jordania, Países Bajos y Qatar están movilizando efectivos adicionales para reforzar las labores de búsqueda y rescate.</p>
+</div>
+
+<div class="noticia">
+  <h3>17:50 - Venezuela | Alojamiento seguro y protección de la infancia, necesidades detectadas por ONG tras el terremoto en Venezuela</h3>
+
+  <p>Un alojamiento seguro para familias cuyas viviendas han quedado dañadas, acceso a agua potable, saneamiento e higiene, protección infantil en entornos inseguros, apoyo psicosocial y atención sanitaria, son algunas de las necesidades identificadas por las ocho ONG que conforman el Comité de Emergencia tras el doble terremoto que ha sacudido Venezuela y que ha dejado, al menos, 589 muertos y 2.980 heridos.</p>
+
+  <p>Las ocho organizaciones del Comité –Acción contra el Hambre, Aldeas Infantiles SOS, Educo, Entreculturas, Médicos del Mundo, Oxfam Intermón, Plan International y World Vision– han afirmado que su objetivo principal es «atender a la población más vulnerable» de manera coordinada con los actores humanitarios y las estructuras que ya existen en el país.</p>
+</div>
+
+<div class="noticia">
+  <h3>17:40 - Venezuela | Iberia suspende vuelos a Caracas hasta el 1 de julio, y Air Europa y Plus Ultra hasta el domingo</h3>
+
+  <p>Iberia ha suspendido sus vuelos en el aeropuerto internacional de Maiquetía Simón Bolívar, el principal del país y más cercano a Caracas, hasta el 1 de julio, mientras que Air Europa y Plus Ultra han cancelado su operativa al menos hasta este domingo 28 de junio, han confirmado las compañías.</p>
+
+  <p>Las aerolíneas españolas Iberia y Air Europa han explicado que ofrecerán flexibilidad a sus clientes para solventar los posibles problemas ocasionados tras los terremotos que sacudieron el país.</p>
+
+  <p>La presidenta de la Asociación de Líneas Aéreas en Venezuela (ALAV), Marisela De Loaiza, explicó a EFE este jueves que los aeropuertos internacionales de Venezuela están operativos, a excepción del de Maiquetía, que es el más importante de la zona.</p>
+</div>
+
+<div class="noticia">
+  <h3>17:30 - Venezuela | Tenerife muestra su solidaridad con el pueblo venezolano tras la tragedia sísmica</h3>
+
+  <p>El Pleno del Cabildo de Tenerife mostró este viernes una declaración institucional de solidaridad con el pueblo venezolano ante la catástrofe provocada por los terremotos que han afectado al país en los últimos días.</p>
+
+  <p>Según una nota del Cabildo tinerfeño, la Corporación insular ha expresado su profundo pesar y consternación por las devastadoras consecuencias de este desastre natural, que ha causado víctimas mortales, numerosas personas heridas y graves daños materiales.</p>
+</div>
+
+<div class="noticia">
+  <h3>17:20 - Venezuela | Aterriza en Venezuela el avión de Defensa con efectivos de la UME para apoyar las labores de rescate</h3>
+
+  <p>El avión del Ejército del Aire y del Espacio que transporta efectivos de la Unidad Militar de Emergencias (UME) para apoyar las labores de rescate por los terremotos que sufrió Venezuela este jueves ha aterrizado en el país sudamericano, según ha informado el Ministerio de Defensa a través de su cuenta en la red social X.</p>
+
+  <p>Defensa especifica que a bordo del A330 viajaban 59 militares de la UME, dos ingenieros del Ejército de Tierra y ocho unidades caninas. «Listos para tomar contacto con la emergencia y empezar a trabajar de inmediato», ha agregado.</p>
+</div>
+
+<div class="noticia">
+  <h3>17:10 - Venezuela | Aterriza en Venezuela el avión de Defensa con efectivos de la UME para apoyar las labores de rescate</h3>
+
+  <p>El avión del Ejército del Aire y del Espacio que transporta efectivos de la Unidad Militar de Emergencias (UME) para apoyar las labores de rescate por los terremotos que sufrió Venezuela este jueves ha aterrizado en el país sudamericano, según ha informado el Ministerio de Defensa a través de su cuenta en la red social X.</p>
+
+  <p>Defensa especifica que a bordo del A330 viajaban 59 militares de la UME, dos ingenieros del Ejército de Tierra y ocho unidades caninas. «Listos para tomar contacto con la emergencia y empezar a trabajar de inmediato», ha agregado.</p>
+</div>
+
+<div class="noticia">
+  <h3>17:03 - Venezuela | Venezuela agradece ante la ONU las muestras de solidaridad mundial tras los terremotos</h3>
+
+  <p>La delegación de Venezuela ante el Consejo de Derechos Humanos de Naciones Unidas agradeció las muestras de solidaridad y la asistencia que se ha brindado al país desde la ONU y distintos gobiernos tras los terremotos de esta semana, que han causado 589 muertos y 4.300 heridos, según las cifras provisionales.</p>
+
+  <p>«Toda forma de solidaridad material y moral resulta esencial en estos críticos momentos», señaló este viernes Alexander Yánez, embajador venezolano ante la ONU en Ginebra, en una sesión de diálogo sobre los derechos humanos en Venezuela donde otras delegaciones y el alto comisionado Volker Türk reiteraron sus condolencias.</p>
+</div>
+
+
+
+<div class="noticia">
+  <h3>16:50 - Venezuela | Suben a 106 los españoles desaparecidos en Venezuela y localizados 14 bajo los escombros</h3>
+
+  <p>El último balance del Ministerio de Asuntos Exteriores con las víctimas españolas registradas en el terremoto de Venezuela mantiene la cifra de cuatro fallecidos, pero eleva a 106 el número de españoles desaparecidos y recoge que 14 están localizados bajo los escombros.</p>
+
+  <p>«Constituyen la prioridad absoluta de los equipos de rescate desplazados a Venezuela en un avión del Ejército», aseguran fuentes de Exteriores.</p>
+
+  <p>Desde este departamento se reitera a los españoles que se encuentren en Venezuela la necesidad de contactar con los servicios de emergencia consular, cuyos números están en las redes de la embajada y del ministerio, así como en su página web.</p>
+</div>
+
+<div class="noticia">
+  <h3>16:40 - Venezuela | Delcy Rodríguez agradece a Elon Musk por internet gratuito para Venezuela tras los seísmos</h3>
+
+  <p>Delcy Rodríguez, presidenta encargada de Venezuela, agradeció este viernes al multimillonario Elon Musk y a la empresa SpaceX por brindar acceso gratuito a internet a los venezolanos a través de su servicio de satélite Starlink, después de los dos terremotos que sacudieron este miércoles el país.</p>
+
+  <p>«Gracias, @elonmusk y al equipo de @Starlink, por ayudar a los afectados por los terremotos en Venezuela con conexión gratuita. Cada conexión cuenta en momentos como estos», publicó la mandataria en su cuenta de X.</p>
+
+  <p>En un comunicado en la misma red social, también propiedad de Musk, Starlink anunció que ofrecerá el servicio gratuito hasta el 25 de julio a los clientes de las zonas afectadas de Venezuela.</p>
+</div>
+
+<div class="noticia">
+  <h3>16:30 - Venezuela | Las Palmas de Gran Canaria declara tres días de luto por las víctimas en Venezuela</h3>
+
+  <p>El Ayuntamiento de Las Palmas de Gran Canaria ha declarado tres días de luto oficial, desde este viernes hasta el domingo, como muestra de duelo y solidaridad con las víctimas de los terremotos registrados en Venezuela.</p>
+</div>
+
+<div class="noticia">
+  <h3>16:20 - Venezuela | El Cabildo de Gran Canaria habilita una ayuda inicial de un millón de euros para Venezuela</h3>
+
+  <p>El Cabildo de Gran Canaria iniciará en breve los trámites administrativos para destinar un millón de euros, en principio, a ayuda humanitaria a Venezuela tras los devastadores terremotos que han afectado al país caribeño este 24 de junio.</p>
+
+  <p>Según ha avanzado este viernes en un comunicado el presidente insular, Antonio Morales, esta partida es para las previsiones de acciones y actuaciones inmediatas que se vayan requiriendo, independientemente de que, una vez se conozca la dimensión real de la catástrofe y las necesidades de las familias afectadas, se pueda incrementar la cantidad.</p>
+
+  <p>Como primera medida, el Cabildo de Gran Canaria iniciará los trámites administrativos para habilitar una partida extraordinaria de un millón de euros destinada a atender las necesidades más urgentes derivadas de la emergencia.</p>
+</div>
+
+<div class="noticia">
+  <h3>16:10 - Venezuela | Banderas a media asta en La Laguna por Venezuela</h3>
+
+  <p>Las banderas en La Laguna ondean a media asta en señal de luto tras los terremotos de Venezuela.</p>
+
+  <p>Desde el Ayuntamiento trasladan su apoyo, afecto y cercanía a todo el pueblo venezolano, así como a la comunidad proveniente de este país que reside en La Laguna.</p>
+</div>
+
+<div class="noticia">
+<h3>16:00 - Venezuela | Un terremoto de magnitud 5,6 sacude el centro de Japón, cerca del monte Fuji</h3>
+
+<p>Un terremoto de magnitud 5,6 sacudió este viernes el centro de Japón, informó la Agencia Meteorológica de Japón (JMA), un sismo que coincide con las fuertes lluvias y el riesgo de inundaciones provocados por el avance de dos tormentas tropicales sobre el archipiélago.</p>
+
+<p>El sismo tuvo lugar a las 22:29 hora local (13:29 GMT) y tuvo su epicentro a 20 kilómetros de profundidad en la prefectura de Yamanashi, cerca de la zona conocida como Cinco Lagos en la base del Monte Fuji, según la JMA.</p>
+
+<p>La agencia meteorológica indicó que no existe riesgo de tsunami a causa de este terremoto, que se dejó notar con mayor intensidad en la localidad de Fujikawaguchiko, donde se registró un nivel 6 de siete posibles según la escala japonesa, centrada en medir la agitación en superficie y el potencial destructivo de los temblores.</p>
+</div>
+
+<div class="noticia">
+<h3>15:50 - Venezuela | Un sismo de magnitud 5,1 sacude la costa del Pacífico de Nicaragua sin causar daño</h3>
+
+<p>Un sismo de magnitud 5,1 sacudió este viernes la costa del Pacífico de Nicaragua, sin noticia de víctimas ni daños materiales en un primer momento aunque sí alarma entre la población, informó el Instituto Nicaragüense de Estudios Territoriales (Ineter).</p>
+
+<p>El temblor ocurrió a las 05:57 hora local (11:57 GMT) y su epicentro se localizó a 20 kilómetros al sureste del balneario de El Tránsito, municipio de Nagarote, en el departamento de León, en el océano Pacífico, detalló el Ineter en un informe.</p>
+
+<p>La sismóloga del Ineter, Martha Herrera, explicó que el movimiento tuvo lugar a una profundidad de 83 kilómetros y que fue causado por un proceso de subducción tectónica, sin generar alerta de tsunami en el litoral Pacífico.</p>
+</div>
+
+<div class="noticia">
+<h3>15:40 - Venezuela | Venezuela afronta una emergencia humanitaria tras los fatídicos terremotos</h3>
+
+<p>La destrucción es incalculable en amplias zonas del país, con decenas de edificios derrumbados y hospitales desbordados por la llegada de heridos.</p>
+
+<p>Mientras la ayuda comienza a llegar, los venezolanos se organizan para conseguir alimentos y materiales de primera necesidad.</p>
+
+<p><iframe width="560" height="315"
+src="https://www.youtube.com/embed/Wd2PuQfC3K0"
+title="YouTube video player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe></p>
+
+</div>
+
+<div class="noticia">
+<h3>15:30 - Venezuela | Las redes sociales, clave para encontrar a los desaparecidos en Venezuela</h3>
+
+<p>Con las comunicaciones colapsadas, miles de venezolanos y venezolanas buscan a familiares y amigos a través de redes sociales y plataformas digitales, mientras la ONU pide levantar las restricciones a Internet.</p>
+
+<p><iframe width="560" height="315"
+src="https://www.youtube.com/embed/bC4MPCTbVSA"
+title="YouTube video player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe></p>
+
+</div>
+
+<div class="noticia">
+<h3>15:20 - Venezuela | Edificios destruidos o inhabitables</h3>
+
+<p>Los sismos de Venezuela han dejado varios edificios derruidos en todo el país, sobre todo en La Guaira, y otros miles inhabitables al estar gravemente dañados.</p>
+
+<p>Los expertos explican que los edificios están diseñados para no caer, pero ciertos terremotos pueden superar las magnitudes para las que están preparados.</p>
+
+<p><iframe width="560" height="315"
+src="https://www.youtube.com/embed/VkdToGO9c2s"
+title="YouTube video player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe></p>
+
+</div>
+
+<div class="noticia">
+<h3>15:10 - Venezuela | El equipo de la UME en Venezuela se dirige a La Guaira para iniciar tareas de rescate</h3>
+
+<p>Los 59 efectivos de la Unidad Militar de Emergencias (UME) desplazados a Venezuela para participar en el operativo de emergencia por los terremotos que han asolado el país se van a dirigir a La Guaira, la zona cero de los seísmos, para iniciar las labores de búsqueda y rescate.</p>
+
+<p>Así lo ha informado el brigada de la UME, Alberto Vázquez, en un audio difundido por el Ministerio de Defensa, en el que ha calificado de «muy grato» el recibimiento de las autoridades venezolanas a su llegada a Venezuela en un avión A330 del Ejército del Aire y del Espacio, en el que también viajaban efectivos de los equipos de rescate de la Comunidad de Madrid.</p>
+</div>
+
+<div class="noticia">
+  <h3>15:00 - Venezuela | Las ONG del Comité de Emergencia español se vuelcan en la ayuda a Venezuela tras el seísmo</h3>
+
+  <p>Las ocho ONG que integran el Comité de Emergencia español se han volcado en la respuesta a los dos terremotos consecutivos que sufrió Venezuela el miércoles, que han dejado cientos de personas fallecidas.</p>
+
+  <p>Así lo han indicado este viernes las ocho ONG en una nota de prensa del Comité de Emergencia, que son: Acción contra el Hambre, Aldeas Infantiles SOS, Educo, Entreculturas, Médicos del Mundo, Oxfam Intermón, Plan International y World Vision.</p>
+
+  <p>El Comité ha indicado que ante una primera evaluación y análisis de la situación, y una vez garantizada la seguridad e integridad de sus equipos, el objetivo principal de estas organizaciones es atender a la población más vulnerable, junto con las organizaciones locales, que tienen presencia y arraigo en Venezuela.</p>
+</div>
+
+<div class="noticia">
+  <h3>14:50 - Venezuela | El Gobierno canario apoyará a las 22 entidades canarias en Venezuela</h3>
+
+  <p>Canarias se apoyará en las 22 entidades canarias establecidas en Venezuela, con las que el Gobierno mantiene un contacto permanente.</p>
+
+  <p>Estas entidades «trasladan principalmente sentimientos de miedo, preocupación, dolor e incertidumbre, pero todavía no han comunicado necesidades materiales concretas», ha explicado el portavoz del Ejecutivo canario, Alfonso Cabello.</p>
+
+  <p>El portavoz ha insistido en la importancia de la coordinación permanente entre administraciones y que por ahora la prioridad absoluta continúa siendo la fase de emergencia, dirigida por la Agencia Estatal de Protección Civil, centrada en el rescate de víctimas y el desescombro.</p>
+</div>
+
+<div class="noticia">
+       <h3>14:45 - Venezuela | Servicio especial de atención sanitaria para los canarios y descendientes en Venezuela</h3>
+<p>El portavoz del Gobierno canario, Alfonso Cabello, ha anunciado que el Gobierno de Canarias habilitará un servicio especial de atención sanitaria dirigido a los canarios y sus descendientes residentes en Venezuela.</p>
+
+<p>Durante el fin de semana se dispondrán distintos centros de salud y puntos de atención médica, cuya localización se trasladará a través de los medios de comunicación, ha explicado.</p>
+
+<p>En cuanto al resto de ayudas, el portavoz informó de que en una reunión del órgano estatal de coordinación de Protección Civil se ha recomendado a las comunidades autónomas que por el momento se abstengan de organizar recogidas de alimentos y medicamentos, ya que el abastecimiento se está coordinando desde los países vecinos de Venezuela para hacer más rápida y eficaz su distribución.</p>
+
+</div>
+
+<div class="noticia">
+    <h3>14:40 - Venezuela | El Cabildo de Gran Canaria guarda durante el pleno un minuto de silencio por las víctimas en Venezuela</h3>
+<p>Canarias coordina el envío a Venezuela de profesionales en psicología, arquitectura o trabajo social con experiencia en catástrofes. Esta tarde se desplazará a Venezuela un segundo vuelo de la UME con medios materiales y técnicos. El Gobierno del Estado pide canalizar el envío de medicamentos y alimentos a través de las ONG que ya operan en el territorio.</p>
+
+<p><iframe width="560" height="315"
+src="https://www.youtube.com/embed/ennCOAoxE5I"
+title="YouTube video player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe></p>
+
+</div>
+
+<div class="noticia">
+    <h3>14:37 - Desde esta mañana google se viste de gala con su nuevo logo de españa, de cara al partido de hoy.</h3>
+<img src="data:image/gif;base64,R0lGODlh9AHIAPf/AM5IUPvTK++1AffZTWhWWBUnXdmwLbSOkMzLy5aKi8ixsssoFc9JEZMDCcoSIt2IAboGE/7ZFv/pA9g4RsoQGNKsCbhvc/jKFMgHE7oUIlNfh7SMK+nfqtS0TQoRLf7sLui/NvAVJry6ubZITdl4A9FMJrUmK7kRF//qFPIlM3RJHHEDBssjItkUIYdxcrgpELSLB5VpJswlM7RuB92WAaimpsqMi/AKFujd3ceXMYpQJueLAVEpLXAvJ9nLzKh2KrVODKsGEJBqD6t+gKgRGPeqANhuJ7mqq4xSC+/px1QKDdt3FJEvLmozE+7399gQGKgACMUIIct3Ao9ITMo1G9zn6Kc3PbuST+u6EtljFP75BP76GOl0DcsXLctlBPe8FMozO9jHC+7GA9kjJJYqCu6sEtlmB83W1rcFCFY4QNyIE9gmM+tSEueYE9gIFciYAlckGXd+ki0+crJPKbdbYcqHAukuE9g0IezKFcljE+3v9+tGL7+pCeiIFtO9v/fv7+prK+iQJezrB9qYEcaaGdkzN7abnebaBu7qEuvbFNbWzJ6DCJZXYOCys+75B8DGxNrLNct3E/ecAcgCDManKdjO1sigoqWem8iGFZWUntze6JEXG7q8zKCPIu/6EbDKH0gYHba1rd3n2PetDbqstdkYLN4HJcoWDXAVHMhxYc6lnqy2tt3oBu737+GGiqQYC9wCCc3N1oZ0SLYXDnOEQoq3Ls7XzbrGu9sXDPKbF/eEEu+tAPa9APf39/fGAO/v7++lAPfOAOfn5+ecAOeUAPe1ANbW1t7e3v/eAP/WAPfGCPfOCO+cAOalAPa9CP/eC/fWAP/WCPfWC++tCPf////OAOfv7+atAN7W1u/n5+acCP/GAPe1CvClCv/ODOWlC+eUCP/399Xe3v/GCu/v5vf3/++UAO+cCf/3/9/e1Ofn8eOvDPfeCvfv9+bv5t7W3tbe1pydnfTeAOfe5/f37/b/9+Ogo/+9APCUC84IKtbW3v//9/+9C62trf///wAAACH/C05FVFNDQVBFMi4wAwEAAAAh/wtYTVAgRGF0YVhNUDw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDEwLjAtYzAwMCA3OS5kMjBlNDY2MzAsIDIwMjUvMTIvMDktMDI6MTE6MjMgICAgICAgICI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6ZWFmMjkyZGUtY2JjNS00ODJiLWI5Y2MtYTJiN2MxY2ExNTNkIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjkzNjdBNUUwNUE0NjExRjE5RDNFRkNFNEFFRDlBOTkwIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjkzNjdBNURGNUE0NjExRjE5RDNFRkNFNEFFRDlBOTkwIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCAyNy42IChNYWNpbnRvc2gpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6YTllM2FjZjQtZWUzZC00ODY0LWFkOGMtZWY1ZDhkNWM4ZWZkIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOmVhZjI5MmRlLWNiYzUtNDgyYi1iOWNjLWEyYjdjMWNhMTUzZCIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PgH//v38+/r5+Pf29fTz8vHw7+7t7Ovq6ejn5uXk4+Lh4N/e3dzb2tnY19bV1NPS0dDPzs3My8rJyMfGxcTDwsHAv769vLu6ubi3trW0s7KxsK+urayrqqmop6alpKOioaCfnp2cm5qZmJeWlZSTkpGQj46NjIuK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" alt="logo de google en el partido de españa">
+
+</div>
+
+<div class="noticia">
+    <h3>14:30 - Venezuela | Cuatro españoles muertos en los terremotos de Venezuela</h3>
+<p>El Ministerio de Asuntos Exteriores ha elevado a cuatro el número de españoles muertos en los terremotos de Venezuela, según información de sus familiares y de la embajada en Caracas.</p>
+
+<p>Un total de 99 españoles siguen sin estar localizados y los equipos de rescate están intentando acceder a cuatro que se encuentran bajo los escombros.</p>
+
+</div>
+
+<div class="noticia">
+    <h3>14:25 - Venezuela | El Consejo de Gobierno aprueba una declaración institucional sobre Venezuela</h3>
+<p>El Consejo de Gobierno ha aprobado una declaración institucional, suscrita por todas las instituciones y partidos políticos del Parlamento autonómico, en la que traslada «su más profundo pesar y consternación por el devastador terremoto sufrido por la República Bolivariana de Venezuela» y por las vidas perdidas, los cuantiosos daños materiales y el «inmenso sufrimiento» entre la población.</p>
+
+<p>Canarias pone a disposición del Gobierno de Venezuela y del Gobierno de España «toda la colaboración y ayuda que pueda resultar necesaria» en las labores de asistencia y recuperación de la población damnificada.</p>
+
+<p>La declaración manifiesta la solidaridad y cercanía del pueblo canario con el pueblo venezolano, especialmente con los venezolanos residentes en Canarias (unos 90.000) y con la amplia comunidad canaria establecida en Venezuela (unas 55.000 personas), «unida históricamente al archipiélago por profundos vínculos humanos, culturales y afectivos».</p>
+
+</div>
+
+<div class="noticia">
+  <style>
+    .noticia img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 15 0;
+    }
+  </style>
+
+    <h3>14:20 - Venezuela | El Cabildo de Gran Canaria guarda durante el pleno un minuto de silencio por las víctimas en Venezuela</h3>
+<p>El presidente del Cabildo de Gran Canaria, Antonio Morales, ha trasladado este viernes, al inicio de la sesión plenaria de la Corporación insular, el pesar y la solidaridad de la institución y de toda la isla con el pueblo venezolano tras los trágicos sucesos ocurridos en el país, guardándose posteriormente un minuto de silencio en homenaje a las víctimas.</p>
+
+<p>Antes de dar comienzo al pleno, Morales quiso expresar el profundo vínculo histórico y humano que une a Canarias con Venezuela, subrayando la cercanía y el apoyo de la sociedad grancanaria en estos momentos difíciles.</p>
+
+<p>“Queríamos mostrar el pesar de nuestra institución, del Gobierno de esta isla, por los tristes sucesos de Venezuela. Países como Cuba o Venezuela mantienen con nosotros un profundo lazo de hermandad y, por lo tanto, hacemos llegar desde aquí nuestro pesar y nuestra solidaridad a las familias y a las instituciones venezolanas”, afirmó el presidente.</p>
+
+<img src="https://cdn.rtvc.es/archivos/2026/06/terremotos-venezuela-minuto-silencio-cabildo-gc-26-junio-2026-1024x683.webp" alt="Minuto de silencio durante el pleno del Cabildo de Gran Canaria. Imagen Cabildo de Gran Canaria">
+
+</div>
+
+<div class="noticia">
+    <h3>14:10 - Clavijo, sobre Isabel Jara: «una canaria imprescindible al otro lado del Atlántico»</h3>
+<p>El presidente de Canarias, Fernando Clavijo, ha publicado un mensaje de despedida de la directora de la Oficina de Canarias en Venezuela, Isabel Jara, fallecida en los terremotos que sacudieron al país caribeño, en el que asegura que le «cuesta encontrar las palabras».</p>
+
+<p>De ella asegura que «fue una compañera leal, una mujer generosa y una canaria imprescindible al otro lado del Atlántico», y de su labor destaca su «trabajo incansable» por mejorar la vida de los canarios en Venezuela, así como las «horas de conversaciones» que con ella mantuvo.</p>
+
+<p>«Hoy la despido con dolor y con la gratitud de saber que dedicó su vida a cuidar, acompañar y defender a nuestra gente en Venezuela», afirma Clavijo, quien traslada «todo» su cariño a su familia, a sus seres queridos y a la colectividad canaria en Venezuela. «Gracias por tanto, Chavela».</p>
+
+</div>
+</div>
+</div>
+
+<!-- ===== PÁGINA OCULTA: OLGA MORALES ===== -->
+<div id="noticia-olga" class="page">
+  <div style="max-width:800px; margin:0 auto; padding:15px;">
+    <div class="cabecera-noticia">
+      <span class="badge-especial">ESPECIAL</span>
+      <h2 style="margin:10px 0 5px 0;">Confirman el fallecimiento de Olga Morales, canaria residente en Venezuela</h2>
+      <p style="margin:0; font-size:13px; opacity:0.8;">📅 28 de junio de 2026 · ✍️ Servicios Informativos RTVC</p>
+    </div>
+    <img class="img" src="https://cdn.rtvc.es/archivos/2026/06/Venezuela-19.webp" alt="Terremoto Venezuela">
+    <div class="resumen-noticia">
+      <strong>Resumen:</strong> Este domingo se ha confirmado el fallecimiento de Olga Morales, canaria residente en La Guaira (Venezuela), una de las zonas más devastadas por los terremotos de magnitud 7,2 y 7,5 registrados el pasado miércoles. La noticia eleva a nueve el número de españoles fallecidos en la catástrofe.
+    </div>
+
+    <div id="btnLeerMas-olga" style="text-align:center; margin-bottom:15px;">
+      <button class="btn-leer-mas" onclick="expandirNoticia('olga')">📖 Leer noticia completa</button>
+    </div>
+    <div id="contenido-olga" style="display:none;" class="cuerpo-noticia">
+      <p><strong>Olga Morales, canaria de nacimiento y residente en La Guaira desde hace más de dos décadas, ha fallecido a consecuencia de los terremotos que sacudieron Venezuela el pasado miércoles.</strong> Su hermana fue quien trasladó la triste noticia a los Servicios Informativos de Televisión Canaria este domingo por la mañana.</p>
+      <p>La Guaira, capital del estado homónimo y puerta de entrada al mar de Caracas, ha sido una de las zonas más castigadas por los seísmos de magnitud 7,2 y 7,5. Los edificios de la localidad costera sufrieron daños estructurales de consideración, y las labores de rescate continúan en varios puntos del municipio, donde aún se buscan supervivientes bajo los escombros.</p>
+      <p>El fallecimiento de Olga Morales se suma al de otras ocho personas con nacionalidad española confirmadas hasta el momento por el Ministerio de Asuntos Exteriores, que cifra además en 131 los ciudadanos españoles aún desaparecidos. Otras 14 personas han sido localizadas bajo los escombros y continúan pendientes de rescate.</p>
+
+      <p>La comunidad canaria en Venezuela, históricamente muy numerosa por los lazos migratorios entre las islas y el país caribeño, vive con especial angustia las horas que transcurren desde el desastre. Muchas familias continúan sin noticias de sus allegados, mientras los equipos de rescate nacionales e internacionales trabajan contrarreloj en las zonas más afectadas.</p>
+      <p>El Gobierno de Canarias ha habilitado un teléfono de atención para familiares de ciudadanos canarios en Venezuela y ha expresado sus condolencias a los allegados de Olga Morales y al resto de las víctimas de esta tragedia.</p>
+    </div>
+    <button class="btn-volver" onclick="showPage('noticias')">← Volver a Noticias</button>
+  </div>
+</div>
+
+<div id="ayuda" class="page">
+  <h2>❤️ Ayuda</h2>
+  <p>Campañas solidarias desde Canarias.</p>
+</div>
+
+<div id="mapa" class="page">
+  <h2>🗺️ MAPA</h2>
+  <p>En el siguiente enlace.</p>
+<a href="https://sites.google.com/view/el-sitio-web-de-los-chicos/mapa-zonasafectadas" class="boton-mapa" target="_blank">
+  Ver Zonas Afectadas 🗺️
+</a>
+</div>
+
+<div id="galeria" class="page">
+  <h2>📸 GALERÍA</h2>
+
+</div>
+
+<style>
+.boton-mapa {
+  display: inline-block;
+  padding: 12px 20px;
+  background: #d60000;
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  border-radius: 8px;
+  font-family: Arial;
+  transition: 0.3s;
+}
+
+.boton-mapa:hover {
+  background: #a80000;
+  transform: scale(1.05);
+}
+</style>
+</div>
+
+<!-- ===== JS ===== -->
+<script>
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(function(p) {
+      p.classList.remove('show');
+    });
+    var pagina = document.getElementById(id);
+    if (pagina) {
+      pagina.classList.add('show');
+      window.scrollTo(0, 0);
+    }
+  }
+ 
+  function expandirNoticia(id) {
+    document.getElementById('contenido-' + id).style.display = 'block';
+    document.getElementById('btnLeerMas-' + id).style.display = 'none';
+  }
+ 
+  window.addEventListener('load', function() {
+    var hash = window.location.hash.replace('#', '');
+    if (hash) {
+      showPage(hash);
+    }
+  });
+
+function showPage(id){
+  let pages = document.querySelectorAll(".page");
+  pages.forEach(p => p.classList.remove("show"));
+  document.getElementById(id).classList.add("show");
+
+  // 🔴 SI ESTÁS EN EN DIRECTO → ocultar flotantes
+  if(id === "directo"){
+    document.getElementById("especialFlotante").style.display = "none";
+    document.getElementById("directoCaracas").style.display = "none";
+  } 
+  else {
+    document.getElementById("especialFlotante").style.display = "block";
+    document.getElementById("directoCaracas").style.display = "block";
+  }
+
+  // Oculta también los triángulos "▲" para que no se vean
+  // a la vez que el panel ya abierto
+  document.getElementById("abrirEspecial").style.display = "none";
+  document.getElementById("abrirDirecto").style.display = "none";
+}
+
+function cerrarEspecial(){
+  document.getElementById("especialFlotante").style.display = "none";
+  document.getElementById("abrirEspecial").style.display = "block";
+}
+
+function abrirEspecial(){
+  document.getElementById("especialFlotante").style.display = "block";
+  document.getElementById("abrirEspecial").style.display = "none";
+}
+
+function cerrarDirecto(){
+  document.getElementById("directoCaracas").style.display = "none";
+  document.getElementById("abrirDirecto").style.display = "block";
+}
+
+function abrirDirecto(){
+  document.getElementById("directoCaracas").style.display = "block";
+  document.getElementById("abrirDirecto").style.display = "none";
+}
+
+/* EMERGENCIAS */
+window.onload = function(){
+
+const emergencias = [
+`TELÉFONO MINISTERIO EXTERIORES INFORMACIÓN SOBRE VENEZUELA<br><br>📞 +34 91 000 1249`,
+`TELÉFONO CONSULADO DE VENEZUELA EN CANARIAS<br><br>📞 608 670 628 (solo whatsapp)`,
+`TELÉFONO CONSULADO DE VENEZUELA EN ESPAÑA<br><br>📞 915 981 200`
+];
+
+let i = 0;
+
+document.getElementById("textoEmergencia").innerHTML = emergencias[0];
+
+setInterval(() => {
+  i++;
+  if(i >= emergencias.length) i = 0;
+  document.getElementById("textoEmergencia").innerHTML = emergencias[i];
+}, 5000);
+
+}
+
+</script>
+
+</body>
+</html>
